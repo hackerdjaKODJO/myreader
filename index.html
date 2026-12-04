@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MyReader — free Android reader for PDF, Word, HWP, EPUB &amp; comics, with 31-language read-aloud</title>
+<meta name="description" content="MyReader is a free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics. It reads aloud in 31 languages offline and shows a translation under every spoken sentence — no account, no ads, no server.">
+<meta name="theme-color" content="#2E4A3F">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://hackerdjakodjo.github.io/myreader/">
+<meta property="og:url" content="https://hackerdjakodjo.github.io/myreader/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MyReader">
+<meta property="og:title" content="MyReader — free Android reader with 31-language read-aloud and live translation">
+<meta property="og:description" content="PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics in one free Android app — read aloud in 31 languages offline, with a translation under every sentence. No account, no ads, no server.">
+<meta property="og:image" content="https://hackerdjakodjo.github.io/myreader/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MyReader — free Android reader with 31-language read-aloud">
+<meta name="twitter:description" content="PDF, Word, HWP/HWPX, EPUB, TXT and comics in one app — read aloud in 31 languages offline, with a translation under every sentence. No account, no ads, no server.">
+<meta name="twitter:image" content="https://hackerdjakodjo.github.io/myreader/assets/og-image.png">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon_myreader.png">
+<link rel="preload" as="image" href="assets/screenshot_en_01.webp" type="image/webp">
+<script>document.documentElement.classList.add("js");</script>
+
+<style>
+/* ---------------------------------------------------------------- tokens */
+:root{
+  --forest:#2E4A3F;
+  --forest-deep:#20362C;
+  --forest-dark:#16241F;
+  --terracotta:#C97941;
+  --terracotta-deep:#A85E2C;
+  --terracotta-soft:#F0C9A8;
+  --cream:#FFF8F1;
+  --paper:#F6F1E7;
+  --sand:#D9D2C5;
+  --muted:#5E6F66;
+  --line:rgba(46,74,63,.14);
+  --line-strong:rgba(46,74,63,.22);
+  --shadow-sm:0 1px 2px rgba(22,36,31,.06), 0 6px 16px -8px rgba(22,36,31,.18);
+  --shadow-md:0 2px 4px rgba(22,36,31,.05), 0 20px 40px -24px rgba(22,36,31,.35);
+  --radius:20px;
+  --wrap:1120px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","Inter","Helvetica Neue",Arial,
+         "Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+}
+
+/* ---------------------------------------------------------------- reset */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);font-size:16px;line-height:1.6;
+  color:var(--forest-dark);background:var(--cream);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:800;letter-spacing:-.025em;line-height:1.15;color:var(--forest-dark)}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px;border-radius:6px}
+
+.wrap{width:min(var(--wrap), calc(100% - 48px));margin-inline:auto}
+@media (max-width:560px){.wrap{width:calc(100% - 36px)}}
+
+.skip{position:absolute;left:-9999px;top:0;padding:10px 16px;background:var(--cream);color:var(--forest-dark);z-index:100;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+
+/* ---------------------------------------------------------------- header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(24,38,32,.72);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);
+  backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid rgba(255,248,241,.09);
+}
+.header-inner{display:flex;align-items:center;gap:28px;height:66px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--cream);font-weight:700;letter-spacing:-.01em;font-size:1.02rem}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav{display:flex;align-items:center;gap:26px;margin-left:8px}
+.nav a{text-decoration:none;font-size:.9rem;color:rgba(255,248,241,.72);transition:color .18s ease}
+.nav a:hover{color:var(--cream)}
+.header-actions{margin-left:auto;display:flex;align-items:center;gap:12px}
+.lang{
+  display:inline-flex;padding:3px;border-radius:999px;
+  border:1px solid rgba(255,248,241,.2);background:rgba(255,248,241,.06);
+}
+.lang button{
+  border:0;background:none;color:rgba(255,248,241,.66);
+  font-size:.76rem;font-weight:700;letter-spacing:.06em;
+  padding:5px 11px;border-radius:999px;transition:background .18s ease,color .18s ease;
+}
+.lang button[aria-pressed="true"]{background:var(--cream);color:var(--forest-deep)}
+.header-cta{
+  text-decoration:none;font-size:.85rem;font-weight:700;
+  background:var(--terracotta-deep);color:#fff;padding:9px 16px;border-radius:999px;
+  transition:background .18s ease,transform .18s ease;white-space:nowrap;
+}
+.header-cta:hover{background:#8E4C21;transform:translateY(-1px)}
+@media (max-width:900px){.nav{display:none}}
+@media (max-width:520px){.header-cta{padding:8px 12px;font-size:.8rem}.header-inner{gap:14px}}
+@media (max-width:400px){.header-cta{display:none}}
+
+/* ---------------------------------------------------------------- hero */
+.hero{
+  position:relative;overflow:hidden;color:var(--cream);
+  background:
+    radial-gradient(900px 520px at 84% -12%, rgba(201,121,65,.30), transparent 62%),
+    radial-gradient(720px 440px at 4% 112%, rgba(255,248,241,.10), transparent 60%),
+    linear-gradient(158deg,#1F352B 0%, #2E4A3F 56%, #274234 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,248,241,.05) 1px, transparent 1px);
+  background-size:26px 26px;opacity:.5;
+  -webkit-mask-image:linear-gradient(to bottom, #000 0%, transparent 70%);
+          mask-image:linear-gradient(to bottom, #000 0%, transparent 70%);
+}
+.hero-inner{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);
+  gap:56px;align-items:center;padding:72px 0 92px;
+}
+.hero-icon{width:76px;height:76px;border-radius:19px;box-shadow:0 12px 30px -14px rgba(0,0,0,.7);margin-bottom:26px}
+.eyebrow{
+  display:inline-block;font-size:.76rem;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--terracotta-soft);margin-bottom:16px;
+}
+.hero h1{
+  color:var(--cream);font-size:clamp(2.15rem,4.6vw,3.55rem);line-height:1.06;
+  letter-spacing:-.035em;margin-bottom:22px;max-width:15em;
+}
+.hero h1 em{font-style:normal;color:var(--terracotta-soft)}
+.hero .lead{
+  font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.72;
+  color:rgba(255,248,241,.78);max-width:35em;
+}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:32px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.badges li{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:.8rem;font-weight:600;color:rgba(255,248,241,.86);
+  border:1px solid rgba(255,248,241,.2);background:rgba(255,248,241,.06);
+  padding:6px 13px;border-radius:999px;
+}
+.badges svg{width:12px;height:12px;color:var(--terracotta-soft);flex:none}
+.req{margin-top:20px;font-size:.8rem;color:rgba(255,248,241,.56);letter-spacing:.01em}
+
+.play-btn{
+  display:inline-flex;align-items:center;gap:12px;text-decoration:none;
+  background:var(--cream);color:var(--forest-dark);
+  padding:11px 22px 11px 20px;border-radius:14px;
+  box-shadow:0 10px 28px -14px rgba(0,0,0,.65);
+  transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+}
+.play-btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(0,0,0,.7);background:#fff}
+.play-btn svg{width:24px;height:24px;flex:none;color:var(--forest)}
+.play-btn span{display:flex;flex-direction:column;line-height:1.15;text-align:left}
+.play-btn small{font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;opacity:.6}
+.play-btn strong{font-size:1.02rem;font-weight:800;letter-spacing:-.01em}
+.play-btn--ghost{background:transparent;color:var(--cream);box-shadow:none;border:1px solid rgba(255,248,241,.28);font-size:.98rem;font-weight:700;padding-block:13px}
+.play-btn--ghost:hover{background:rgba(255,248,241,.08)}
+.play-btn--ghost svg{color:var(--terracotta-soft)}
+
+/* phones */
+.hero-visual{position:relative;display:grid;place-items:center;min-height:534px}
+.phone{
+  position:relative;border-radius:38px;padding:9px;
+  background:linear-gradient(160deg,#2b3b33,#111b16);
+  box-shadow:0 40px 80px -36px rgba(0,0,0,.85), 0 0 0 1px rgba(255,248,241,.10);
+}
+.phone img{width:100%;height:auto;border-radius:29px;background:#0e1512}
+.phone--front{width:clamp(216px,24vw,288px);z-index:2;transform:translateX(18%) rotate(1.5deg)}
+.phone--back{
+  position:absolute;left:50%;top:50%;width:clamp(216px,24vw,288px);z-index:1;
+  transform:translate(-92%,-50%) rotate(-7deg);opacity:.92;
+}
+.hero-visual::before{
+  content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:114%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle, rgba(201,121,65,.24), transparent 62%);
+  filter:blur(6px);z-index:0;
+}
+@media (max-width:980px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;padding:52px 0 68px}
+  .hero h1{max-width:none}
+  .hero-visual{min-height:0;margin-top:8px}
+}
+@media (max-width:620px){
+  .phone--back{display:none}
+  .phone--front{width:min(268px,72vw);transform:none}
+  .hero-icon{width:64px;height:64px;border-radius:16px;margin-bottom:20px}
+  .play-btn{width:100%;justify-content:center}
+}
+
+/* ---------------------------------------------------------------- voice */
+.voice-card{
+  display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(28px,4vw,52px);align-items:center;
+  background:
+    radial-gradient(520px 320px at 94% 4%, rgba(201,121,65,.18), transparent 62%),
+    linear-gradient(180deg,#FFFDFA 0%, #FCF2E5 100%);
+  border:1px solid rgba(201,121,65,.3);
+  border-radius:28px;padding:clamp(26px,4vw,46px);
+  box-shadow:var(--shadow-md);
+}
+.voice-card .eyebrow{color:var(--terracotta-deep)}
+.voice-card h2{font-size:clamp(1.6rem,3vw,2.35rem);margin-bottom:16px}
+.voice-card .lead{color:var(--muted);font-size:clamp(.98rem,1.2vw,1.06rem);line-height:1.72;max-width:34em}
+.voice-points{display:grid;gap:16px;margin-top:26px}
+.voice-points li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.voice-points .num{
+  width:30px;height:30px;border-radius:10px;display:grid;place-items:center;
+  background:var(--forest);color:var(--cream);font-size:.76rem;font-weight:800;
+  letter-spacing:0;margin-top:1px;flex:none;
+}
+.voice-points b{display:block;font-size:.97rem;letter-spacing:-.01em;color:var(--forest-deep);margin-bottom:3px}
+.voice-points p{display:block;font-size:.88rem;line-height:1.62;color:var(--muted)}
+
+.voice-visual{display:grid;justify-items:center;gap:18px}
+.vs-stack{display:flex;align-items:center;justify-content:center;padding:6px 0}
+.vs-stack .phone{width:clamp(150px,19vw,224px);margin:0;padding:5px;border-radius:28px}
+.vs-stack .phone img{border-radius:21px}
+.vs-stack .vs-a{transform:rotate(-5deg) translateY(-6px);z-index:2}
+.vs-stack .vs-b{transform:rotate(4deg) translateY(12px);margin-left:-34px;z-index:1}
+.vs-note{font-size:.76rem;line-height:1.55;color:var(--muted);text-align:center;max-width:28em}
+
+.voice-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.voice-strip li{
+  background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:15px 17px;font-size:.84rem;line-height:1.56;color:var(--muted);
+}
+.voice-strip b{display:block;color:var(--forest-deep);font-size:.9rem;letter-spacing:-.01em;margin-bottom:3px}
+@media (max-width:980px){
+  .voice-card{grid-template-columns:1fr;gap:30px}
+  .voice-visual{order:-1}
+  .vs-stack .phone{width:clamp(146px,32vw,196px)}
+}
+@media (max-width:860px){.voice-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.voice-strip{grid-template-columns:1fr}}
+
+/* ---------------------------------------------------------------- sections */
+section{position:relative}
+.sec{padding:clamp(68px,8.5vw,108px) 0}
+.sec--cream{background:var(--cream)}
+.sec--paper{background:var(--paper)}
+.sec--dark{
+  background:
+    radial-gradient(760px 420px at 88% -6%, rgba(201,121,65,.24), transparent 60%),
+    linear-gradient(165deg,#22382F 0%, #2E4A3F 62%, #1F352B 100%);
+  color:var(--cream);
+}
+.sec-head{max-width:760px;margin-bottom:clamp(34px,4vw,52px)}
+.sec-head--center{margin-inline:auto;text-align:center}
+.sec-head h2{font-size:clamp(1.7rem,3.3vw,2.5rem);letter-spacing:-.03em;line-height:1.16;margin-bottom:16px}
+.sec-head p:not(.eyebrow){color:var(--muted);font-size:clamp(.98rem,1.2vw,1.06rem);line-height:1.72}
+.sec--dark .sec-head h2{color:var(--cream)}
+.sec--dark .sec-head p:not(.eyebrow){color:rgba(255,248,241,.72)}
+.sec--dark .eyebrow{color:var(--terracotta-soft)}
+
+/* ---------------------------------------------------------------- formats */
+.formats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){.formats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:660px){.formats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.format{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:18px 18px 20px;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.format:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.format b{display:block;font-size:1.02rem;font-weight:800;letter-spacing:-.015em;color:var(--forest-deep);margin-bottom:5px}
+.format span{display:block;font-size:.8rem;line-height:1.5;color:var(--muted)}
+.format--accent{
+  background:linear-gradient(180deg,#FFF9F3,#FBEEDF);
+  border-color:rgba(201,121,65,.42);
+}
+.format--accent b{color:var(--terracotta-deep)}
+
+/* ---------------------------------------------------------------- screenshots */
+.shots-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(26px,3.4vw,40px)}
+.shots-head .sec-head{margin-bottom:0}
+.shots-nav{display:flex;gap:8px;flex:none}
+.shots-nav button{
+  width:42px;height:42px;border-radius:50%;
+  border:1px solid var(--line-strong);background:#fff;color:var(--forest);
+  display:grid;place-items:center;box-shadow:var(--shadow-sm);
+  transition:background .18s ease,opacity .18s ease,transform .18s ease;
+}
+.shots-nav button:hover:not(:disabled){background:var(--forest);color:var(--cream);transform:translateY(-1px)}
+.shots-nav button:disabled{opacity:.32;cursor:default;box-shadow:none}
+.shots-nav svg{width:16px;height:16px}
+.shots-track{
+  display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:6px 4px 18px;margin:0 -4px;scrollbar-width:none;
+}
+.shots-track::-webkit-scrollbar{display:none}
+.shot{flex:0 0 clamp(224px,26vw,258px);margin:0;scroll-snap-align:center}
+.shot .phone{padding:7px;border-radius:32px}
+.shot .phone img{border-radius:24px}
+.shot figcaption{
+  margin-top:14px;font-size:.84rem;line-height:1.55;color:var(--muted);text-align:center;
+  padding:0 4px;
+}
+@media (max-width:720px){.shots-nav{display:none}}
+@media (max-width:900px){.shots-head{flex-direction:column;align-items:stretch}}
+
+/* ---------------------------------------------------------------- features */
+.feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:760px){.feature-grid{grid-template-columns:1fr}}
+.feature{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(22px,2.6vw,30px);box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.feature:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.feature .ico{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(180deg,#FBEEDF,#F7E2CD);color:var(--terracotta-deep);
+  margin-bottom:18px;
+}
+.feature .ico svg{width:23px;height:23px}
+.feature h3{font-size:1.12rem;margin-bottom:10px}
+.feature p{font-size:.93rem;line-height:1.68;color:var(--muted)}
+
+.also{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(22px,2.8vw,30px)}
+.also h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;font-weight:800}
+.also ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px}
+@media (max-width:620px){.also ul{grid-template-columns:1fr}}
+.also li{position:relative;padding-left:24px;font-size:.9rem;line-height:1.6;color:var(--forest-dark)}
+.also li::before{
+  content:"";position:absolute;left:2px;top:.52em;width:10px;height:6px;
+  border-left:2px solid var(--terracotta);border-bottom:2px solid var(--terracotta);
+  transform:rotate(-45deg);
+}
+
+/* packs */
+.packs{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow-sm);overflow:hidden}
+.packs-head{padding:clamp(22px,2.6vw,28px) clamp(22px,2.6vw,30px) 6px}
+.packs-head h3{font-size:1.12rem;margin-bottom:8px}
+.packs-head p{font-size:.9rem;color:var(--muted);line-height:1.6;max-width:60em}
+.pack-list{padding:6px clamp(22px,2.6vw,30px) 10px;margin:0}
+.pack{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+  padding:18px 0;border-top:1px solid var(--line);
+}
+.pack:first-child{border-top:0}
+.pack b{display:block;font-size:.97rem;margin-bottom:4px}
+.pack span{display:block;font-size:.86rem;line-height:1.6;color:var(--muted);max-width:52em}
+.pack em{
+  flex:none;font-style:normal;font-size:.76rem;font-weight:700;letter-spacing:.01em;
+  color:var(--terracotta-deep);background:#FBEEDF;border:1px solid rgba(201,121,65,.3);
+  padding:5px 11px;border-radius:999px;white-space:nowrap;
+}
+@media (max-width:560px){
+  .pack{flex-direction:column;gap:8px}
+}
+
+/* ---------------------------------------------------------------- privacy */
+.privacy-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,4vw,60px);align-items:start}
+.privacy-grid .sec-head{margin-bottom:26px}
+.tradeoff{
+  border:1px solid rgba(255,248,241,.16);background:rgba(255,248,241,.05);
+  border-radius:18px;padding:20px 22px;
+}
+.tradeoff h3{color:var(--terracotta-soft);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:9px}
+.tradeoff p{font-size:.9rem;line-height:1.68;color:rgba(255,248,241,.74)}
+.checks li{
+  display:flex;gap:14px;align-items:flex-start;
+  padding:15px 0;border-bottom:1px solid rgba(255,248,241,.1);
+  font-size:.94rem;line-height:1.66;color:rgba(255,248,241,.84);
+}
+.checks li:last-child{border-bottom:0}
+.checks .tick{
+  flex:none;width:22px;height:22px;border-radius:50%;margin-top:2px;
+  display:grid;place-items:center;background:rgba(201,121,65,.22);color:var(--terracotta-soft);
+}
+.checks .tick svg{width:12px;height:12px}
+@media (max-width:900px){.privacy-grid{grid-template-columns:1fr}}
+
+/* ---------------------------------------------------------------- good to know */
+.knows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:980px){.knows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.knows{grid-template-columns:1fr}}
+.know{
+  position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:20px 22px 20px 46px;font-size:.9rem;line-height:1.66;color:var(--forest-dark);
+}
+.know::before{
+  content:"";position:absolute;left:20px;top:25px;width:8px;height:8px;border-radius:50%;
+  background:var(--terracotta);box-shadow:0 0 0 4px rgba(201,121,65,.16);
+}
+
+/* ---------------------------------------------------------------- cta */
+.cta-card{
+  position:relative;overflow:hidden;border-radius:28px;
+  padding:clamp(38px,6vw,66px) clamp(24px,5vw,56px);
+  text-align:center;color:var(--cream);
+  background:
+    radial-gradient(600px 320px at 88% -20%, rgba(201,121,65,.32), transparent 62%),
+    linear-gradient(158deg,#22382F 0%, #2E4A3F 58%, #274234 100%);
+  box-shadow:0 30px 60px -40px rgba(22,36,31,.6);
+}
+.cta-card h2{color:var(--cream);font-size:clamp(1.7rem,3.4vw,2.6rem);margin-bottom:16px}
+.cta-card .lead{color:rgba(255,248,241,.78);font-size:clamp(.98rem,1.2vw,1.06rem);line-height:1.7;max-width:36em;margin:0 auto}
+.cta-actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:18px 22px;margin-top:30px}
+.cta-contact{margin-top:26px;font-size:.9rem;color:rgba(255,248,241,.72)}
+.cta-contact a{color:var(--terracotta-soft);text-decoration:none;border-bottom:1px solid rgba(240,201,168,.45);padding-bottom:1px}
+.cta-contact a:hover{border-bottom-color:var(--terracotta-soft)}
+.cta-maker{margin-top:14px;font-size:.8rem;color:rgba(255,248,241,.58)}
+@media (max-width:520px){
+  .cta-actions .play-btn{width:100%;justify-content:center}
+}
+
+/* ---------------------------------------------------------------- footer */
+.site-footer{background:var(--forest-dark);color:rgba(255,248,241,.68);padding:clamp(44px,6vw,68px) 0 28px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,.7fr));gap:40px}
+.footer-brand .brand{color:var(--cream);font-size:1.06rem;margin-bottom:14px}
+.footer-brand p{font-size:.86rem;line-height:1.66;max-width:34em;color:rgba(255,248,241,.55)}
+.footer-col h4{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,248,241,.45);margin-bottom:14px;font-weight:800}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:.88rem;text-decoration:none;color:rgba(255,248,241,.72);transition:color .18s ease}
+.footer-col a:hover{color:var(--cream)}
+
+/* launch badges (empty by default; see the comment in the footer) */
+.launch-badges{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:46px}
+.launch-badges:empty{display:none;margin:0}
+.launch-badges img{height:48px;width:auto;border-radius:8px}
+
+.footer-bottom{
+  margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,248,241,.1);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;
+  font-size:.76rem;color:rgba(255,248,241,.5);line-height:1.6;
+}
+@media (max-width:760px){
+  .footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+  .footer-brand{grid-column:1/-1}
+}
+
+/* ---------------------------------------------------------------- motion */
+.js .reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal,.reveal{opacity:1;transform:none;transition:none}
+  *{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top">
+      <img src="assets/icon_myreader.png" width="30" height="30" alt="MyReader app icon">
+      <span>MyReader</span>
+    </a>
+    <nav class="nav" aria-label="Main" data-i18n-aria="nav.aria">
+      <a href="#formats" data-i18n="nav.formats">Formats</a>
+      <a href="#voice" data-i18n="nav.voice">Read &amp; translate</a>
+      <a href="#screenshots" data-i18n="nav.shots">Screenshots</a>
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+      <a href="#know" data-i18n="nav.know">Good to know</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">KO</button>
+      </div>
+      <a class="header-cta" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener" data-i18n="nav.get">Get the app</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <!-- ------------------------------------------------------------- hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <img class="hero-icon" src="assets/icon_myreader.png" width="76" height="76" alt="MyReader app icon">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Android document &amp; comic reader</p>
+        <h1 data-i18n-html="hero.title">Every document you get.<br><em>Nothing leaves your phone.</em></h1>
+        <p class="lead" data-i18n="hero.lead">MyReader is a free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics — no account, no ads, no server. It reads aloud in 31 languages, shows a translation under every sentence, and reads that translation back to you. All on the phone.</p>
+
+        <div class="hero-cta">
+          <!-- To use Google's official "Get it on Google Play" badge image, replace this <a> contents with that image (keep the link). -->
+          <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.3 3.06c0-.83.9-1.35 1.62-.93l13.5 7.6c.72.4.72 1.44 0 1.85L5.92 21.9c-.72.41-1.62-.11-1.62-.94V3.06Z"/></svg>
+            <span>
+              <small data-i18n="cta.get">Get it on</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+          <a class="play-btn play-btn--ghost" href="#voice" data-i18n="voice.cta">See how it reads</a>
+        </div>
+
+        <ul class="badges">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg><span data-i18n="hero.b1">100% Free</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg><span data-i18n="hero.b2">No Ads</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg><span data-i18n="hero.b3">No Account</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg><span data-i18n="hero.b4">Offline-First</span></li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg><span data-i18n="hero.b5">31-Language Voice</span></li>
+        </ul>
+
+        <p class="req" data-i18n="hero.req">Android 7.0+ · 64-bit ARM (arm64-v8a) only</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="phone phone--back">
+          <img src="assets/screenshot_en_04.webp" width="945" height="1938" alt="MyReader Reading AI panel answering a question about the open book" data-i18n-alt="shots.e4.alt" loading="eager" decoding="async">
+        </div>
+        <div class="phone phone--front">
+          <img src="assets/screenshot_en_01.webp" width="945" height="1938" alt="MyReader reading view with a highlighted passage, page slider, table of contents and bookmarks" data-i18n-alt="shots.e1.alt" loading="eager" decoding="async">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- voice -->
+  <section class="sec sec--paper" id="voice">
+    <div class="wrap">
+      <div class="voice-card reveal">
+        <div class="voice-copy">
+          <p class="eyebrow" data-i18n="voice.eyebrow">Read aloud &amp; translate</p>
+          <h2 data-i18n="voice.title">It reads to you in 31 languages — and translates while it reads</h2>
+          <p class="lead" data-i18n="voice.lead">A voice pack on the phone reads any document aloud in a studio-quality voice. As it reads, the translation of each sentence appears at the bottom of the screen, and MyReader can read that translation back in the language you picked — no server, no separate translate app.</p>
+
+          <ul class="voice-points">
+            <li>
+              <span class="num" aria-hidden="true">1</span>
+              <div>
+                <b data-i18n="voice.n1.t">31 languages, offline</b>
+                <p data-i18n="voice.n1.b">The on-device voice pack speaks 31 languages. Pick a preset such as M2 · deep and calm at Studio quality, with a separate Chinese voice of about 60 MB.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">2</span>
+              <div>
+                <b data-i18n="voice.n2.t">Speed, pitch and pauses</b>
+                <p data-i18n="voice.n2.b">Speech speed, tone &amp; pitch and the pause between sentences are adjustable — a novel, a report and a manual do not read at the same pace.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">3</span>
+              <div>
+                <b data-i18n="voice.n3.t">Live translation subtitles</b>
+                <p data-i18n="voice.n3.b">Each spoken sentence gets its translation at the bottom of the screen. Choose the translation language, the subtitle size and the tone — formal polite, for example.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">4</span>
+              <div>
+                <b data-i18n="voice.n4.t">Translation read back to you</b>
+                <p data-i18n="voice.n4.b">Turn on translated voice and the translated sentence is read aloud in the selected language, so a foreign document can be followed by ear.</p>
+              </div>
+            </li>
+            <li>
+              <span class="num" aria-hidden="true">5</span>
+              <div>
+                <b data-i18n="voice.n5.t">Select text → instant offline translation</b>
+                <p data-i18n="voice.n5.b">Select any passage and translate it in place with the installed offline pack (about 2.5 GB). No Google Translate window, no upload.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="voice-visual">
+          <div class="vs-stack">
+            <figure class="phone vs-b">
+              <picture>
+                <source srcset="assets/voice_settings_01.webp" type="image/webp">
+                <img src="assets/voice_settings_01.png" width="945" height="1938" loading="lazy" decoding="async"
+                     alt="Voice settings: offline voice in 31 languages, studio-quality preset and Chinese voice" data-i18n-alt="voice.shot1.alt">
+              </picture>
+            </figure>
+            <figure class="phone vs-a">
+              <picture>
+                <source srcset="assets/voice_settings_02.webp" type="image/webp">
+                <img src="assets/voice_settings_02.png" width="945" height="1938" loading="lazy" decoding="async"
+                     alt="Voice settings: translation subtitles, translation tone, translated voice, offline translation of selected text and reading options" data-i18n-alt="voice.shot2.alt">
+              </picture>
+            </figure>
+          </div>
+          <p class="vs-note" data-i18n="voice.shotnote">Voice settings, English UI — 31-language offline voice, translation subtitles and reading options.</p>
+        </div>
+      </div>
+
+      <ul class="voice-strip reveal">
+        <li><b data-i18n="voice.s1.t">Keeps reading in the background</b><span data-i18n="voice.s1.b">with a stop button in the notification.</span></li>
+        <li><b data-i18n="voice.s2.t">Reading highlight</b><span data-i18n="voice.s2.b">follows the sentence being spoken.</span></li>
+        <li><b data-i18n="voice.s3.t">Page-turn sound</b><span data-i18n="voice.s3.b">as pages move, for paged documents and comics.</span></li>
+        <li><b data-i18n="voice.s4.t">Background music</b><span data-i18n="voice.s4.b">built-in reading tracks, such as “Sunlight on the Spine”.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- formats -->
+  <section class="sec sec--cream" id="formats">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="formats.eyebrow">Formats</p>
+        <h2 data-i18n="formats.title">The formats you actually get sent</h2>
+        <p data-i18n="formats.lead">PDF and EPUB are the usual starting point. MyReader also opens Korean HWP/HWPX, Office files, plain text and comic archives — in one app, offline.</p>
+      </div>
+
+      <div class="formats reveal">
+        <div class="format">
+          <b>PDF</b>
+          <span data-i18n="format.pdf">Continuous scroll, 1×–5× zoom, page slider</span>
+        </div>
+        <div class="format">
+          <b>Word · DOCX</b>
+          <span data-i18n="format.docx">Documents with tables, images and shapes</span>
+        </div>
+        <div class="format">
+          <b>PowerPoint · PPTX</b>
+          <span data-i18n="format.pptx">Slides, with speaker notes</span>
+        </div>
+        <div class="format format--accent">
+          <b>HWP · HWPX</b>
+          <span data-i18n="format.hwp">Widely used in Korean offices and schools, opened offline</span>
+        </div>
+        <div class="format">
+          <b>EPUB</b>
+          <span data-i18n="format.epub">Reflowable ebooks, text mode included</span>
+        </div>
+        <div class="format">
+          <b>TXT</b>
+          <span data-i18n="format.txt">Plain text, fitted to your screen</span>
+        </div>
+        <div class="format">
+          <b>Comics · CBZ CB7 CBT CBR</b>
+          <span data-i18n="format.comics">Paged or vertical webtoon, right-to-left</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- screenshots -->
+  <section class="sec sec--paper" id="screenshots">
+    <div class="wrap">
+      <div class="shots-head">
+        <div class="sec-head reveal">
+          <p class="eyebrow" data-i18n="shots.eyebrow">Screenshots</p>
+          <h2 data-i18n="shots.title">A closer look</h2>
+          <p data-i18n="shots.lead">Captured from the app. The reading, voice and AI screens are the English interface; the comic, theme and contents screens are shown in Korean.</p>
+        </div>
+        <div class="shots-nav">
+          <button type="button" id="shotsPrev" aria-label="Previous screenshots" data-i18n-aria="shots.prev">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" id="shotsNext" aria-label="Next screenshots" data-i18n-aria="shots.next">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="shots reveal">
+        <div class="shots-track" id="shotsTrack" tabindex="0" role="region" aria-label="App screenshots" data-i18n-aria="shots.region">
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_en_01.webp" type="image/webp">
+              <img src="assets/screenshot_en_01.png" width="945" height="1938" loading="lazy" decoding="async"
+                   alt="Reading view with a highlighted passage, page slider, table of contents and bookmarks" data-i18n-alt="shots.e1.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.e1">Reading view — highlight any passage, then move by page slider, contents or bookmark</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_en_02.webp" type="image/webp">
+              <img src="assets/screenshot_en_02.png" width="945" height="1938" loading="lazy" decoding="async"
+                   alt="Voice settings: offline voice in 31 languages, studio-quality preset, Chinese voice, speech speed" data-i18n-alt="shots.e2.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.e2">Read aloud in 31 languages — offline voice, studio-quality presets</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_en_03.webp" type="image/webp">
+              <img src="assets/screenshot_en_03.png" width="945" height="1938" loading="lazy" decoding="async"
+                   alt="Voice settings: translation subtitles, translated voice and offline translation of selected text" data-i18n-alt="shots.e3.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.e3">Translated as it reads — subtitles, translated voice, tap-to-translate</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_en_04.webp" type="image/webp">
+              <img src="assets/screenshot_en_04.png" width="945" height="1938" loading="lazy" decoding="async"
+                   alt="Reading AI panel answering a question about the open book" data-i18n-alt="shots.e4.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.e4">Optional Reading AI — explain the book, ask questions, save notes</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_03.webp" type="image/webp">
+              <img src="assets/screenshot_03.png" width="720" height="1280" loading="lazy" decoding="async"
+                   alt="Comic archive opened in MyReader" data-i18n-alt="shots.s3.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.s3">Comic mode — paged or vertical, right-to-left</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_06.webp" type="image/webp">
+              <img src="assets/screenshot_06.png" width="720" height="1280" loading="lazy" decoding="async"
+                   alt="Display settings: theme, font size, line spacing and alignment" data-i18n-alt="shots.s6.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.s6">13 page themes, font size, line spacing and alignment</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="phone"><picture>
+              <source srcset="assets/screenshot_07.webp" type="image/webp">
+              <img src="assets/screenshot_07.png" width="720" height="1280" loading="lazy" decoding="async"
+                   alt="Table of contents sheet with the current position marked" data-i18n-alt="shots.s7.alt">
+            </picture></div>
+            <figcaption data-i18n="shots.s7">Table of contents with the current position</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- features -->
+  <section class="sec sec--cream" id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="features.eyebrow">Features</p>
+        <h2 data-i18n="features.title">Built for reading, not for ads</h2>
+        <p data-i18n="features.lead">What you get beyond just opening a file.</p>
+      </div>
+
+      <div class="feature-grid reveal">
+        <article class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5a1.5 1.5 0 0 0 1.5 1.5H8l4.6 3.6c.7.5 1.4 0 1.4-.8V5.2c0-.8-.7-1.3-1.4-.8L8 8H5.5A1.5 1.5 0 0 0 4 9.5Z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M19.4 6.6a7.5 7.5 0 0 1 0 10.8"/></svg>
+          </div>
+          <h3 data-i18n="f3.title">Read aloud in 31 languages</h3>
+          <p data-i18n="f3.body">The offline voice pack reads from the current page in 31 languages — studio-quality presets such as M2 · deep and calm, with speed, pitch and pause control, plus a separate Chinese voice. It keeps reading in the background, with a stop button in the notification.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M6.5 13.2h4.6"/><path d="M13.6 13.2h3.9"/><path d="M6.5 16.5h2.8"/><path d="M11.8 16.5h5.7"/></svg>
+          </div>
+          <h3 data-i18n="f5.title">Translation subtitles as it reads</h3>
+          <p data-i18n="f5.body">Under each spoken sentence the translation appears live. Set the translation language, the subtitle size and the tone (formal polite, for example), and optionally have the translated sentence read aloud in that language.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.2 8V6.4A2.2 2.2 0 0 1 6.4 4.2H8"/><path d="M16 4.2h1.6a2.2 2.2 0 0 1 2.2 2.2V8"/><path d="M19.8 16v1.6a2.2 2.2 0 0 1-2.2 2.2H16"/><path d="M8 19.8H6.4a2.2 2.2 0 0 1-2.2-2.2V16"/><path d="M8.2 12h7.6"/></svg>
+          </div>
+          <h3 data-i18n="f6.title">Select text, translate instantly</h3>
+          <p data-i18n="f6.body">Select a passage and translate it in place with the installed offline pack (about 2.5 GB) — inside the document, without opening Google Translate or sending the page anywhere.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 8.4 4.3 5 4.3v14.2c3.4 0 5.5.7 7 2.2 1.5-1.5 3.6-2.2 7-2.2V4.3c-3.4 0-5.5.7-7 2.2Z"/><path d="M12 6.5v14.2"/></svg>
+          </div>
+          <h3 data-i18n="f1.title">Book view</h3>
+          <p data-i18n="f1.body">Dense PDF, Word, PowerPoint or HWP files can be rebuilt on the phone into a reflowable EPUB-style page, so the text fits your screen. The original file is never modified.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a8.8 8.8 0 1 0 0 17.6c1.4 0 2-.8 2-1.8 0-1.3-1.2-1.6-1.2-2.7 0-.9.7-1.6 1.7-1.6h1.6a4.7 4.7 0 0 0 4.7-4.7C20.8 6 16.8 3.2 12 3.2Z"/><circle cx="8" cy="9.2" r="1.1" fill="currentColor" stroke="none"/><circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="9.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+          </div>
+          <h3 data-i18n="f2.title">13 page themes</h3>
+          <p data-i18n="f2.body">Day, night and paper tones with brightness, font, bold, alignment and line spacing. The screen can stay on while you read, and your last position comes back automatically.</p>
+        </article>
+
+        <article class="feature">
+          <div class="ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.9 4.9 4.9 1.9-4.9 1.9L12 17.1l-1.9-4.9L5.2 10.3l4.9-1.9L12 3.5Z"/><path d="M18.5 15.2l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9.9-2.2Z"/></svg>
+          </div>
+          <h3 data-i18n="f4.title">On-device AI, optional</h3>
+          <p data-i18n="f4.body">A free pack (Gemma 4 E2B + EmbeddingGemma, about 2.8 GB) indexes the book on the phone and answers questions, writes summaries and keeps notes. No credits, no subscription, no server round-trip.</p>
+        </article>
+      </div>
+
+      <div class="also reveal">
+        <h3 data-i18n="also.title">Also included</h3>
+        <ul>
+          <li data-i18n="also.1">Five highlight colours and bookmarks</li>
+          <li data-i18n="also.2">Recent documents and last-position restore</li>
+          <li data-i18n="also.3">Search and jump by page, table of contents or bookmark</li>
+          <li data-i18n="also.4">Comic paged and vertical modes, right-to-left, automatic margin crop</li>
+          <li data-i18n="also.5">Folder grouping for comic collections</li>
+          <li data-i18n="also.6">Opens files through Android's picker or open-with</li>
+          <li data-i18n="also.7">Reading highlight, page-turn sound and background music while reading</li>
+        </ul>
+      </div>
+
+      <div class="packs reveal">
+        <div class="packs-head">
+          <h3 data-i18n="packs.title">Heavy features are opt-in</h3>
+          <p data-i18n="packs.lead">The base install stays light. Reading, search and read-aloud work without any pack; the translation subtitles and the translated voice need the translation pack. Nothing downloads unless you choose it.</p>
+        </div>
+        <ul class="pack-list">
+          <li class="pack">
+            <div>
+              <b data-i18n="pack1.name">Offline voice</b>
+              <span data-i18n="pack1.body">Supertonic 3 voices, synthesised on the phone: presets such as M2 · deep and calm at Studio quality, with speed, pitch and pause control. Without it the device voice is used.</span>
+            </div>
+            <em data-i18n="pack1.size">31 languages · ~230 MB</em>
+          </li>
+          <li class="pack">
+            <div>
+              <b data-i18n="packcn.name">Chinese offline voice</b>
+              <span data-i18n="packcn.body">One dedicated Chinese voice, about 60 MB, so Chinese documents do not need the full 31-language pack.</span>
+            </div>
+            <em data-i18n="packcn.size">1 voice · ~60 MB</em>
+          </li>
+          <li class="pack">
+            <div>
+              <b data-i18n="pack2.name">Translation</b>
+              <span data-i18n="pack2.body">TranslateGemma, running on the device: live translation subtitles, the translated voice and instant translation of selected text. Without the pack — or if local translation fails — the Google Translate view opens.</span>
+            </div>
+            <em data-i18n="pack2.size">~2.5 GB</em>
+          </li>
+          <li class="pack">
+            <div>
+              <b data-i18n="pack3.name">Reading AI</b>
+              <span data-i18n="pack3.body">Gemma 4 E2B + EmbeddingGemma: index a book, ask it questions, summarise, keep notes and chat — all on the phone.</span>
+            </div>
+            <em data-i18n="pack3.size">~2.8 GB</em>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- privacy -->
+  <section class="sec sec--dark" id="privacy">
+    <div class="wrap privacy-grid">
+      <div class="reveal">
+        <div class="sec-head">
+          <p class="eyebrow" data-i18n="privacy.eyebrow">Privacy</p>
+          <h2 data-i18n="privacy.title">Your documents never leave your phone</h2>
+          <p data-i18n="privacy.lead">There is no developer server to send them to. Parsing, rendering, reflowing, indexing and speech all happen on the device.</p>
+        </div>
+        <div class="tradeoff">
+          <h3 data-i18n="tradeoff.title">The honest cost</h3>
+          <p data-i18n="tradeoff.body">Nothing is stored in the cloud, so your reading position does not follow you to a new phone, and uninstalling the app deletes it. That is the price of keeping documents off a server.</p>
+        </div>
+      </div>
+
+      <ul class="checks reveal">
+        <li>
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg></span>
+          <span data-i18n="p1">No account, no ads, no analytics, no tracking.</span>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg></span>
+          <span data-i18n="p2">Android cloud backup is off, so reading state is not uploaded to Google Drive.</span>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg></span>
+          <span data-i18n="p3">No broad storage, location, camera, microphone, contacts, SMS or call-log permission. Files open only through Android's picker or an explicit open-with action.</span>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg></span>
+          <span data-i18n="p4">Internet access is used only for features you choose: Google Translate, web references, AI answer reports and model downloads.</span>
+        </li>
+        <li>
+          <span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8.5 6 12l7.5-8"/></svg></span>
+          <span data-i18n="p5">Google Play Data safety: no data collected, no data shared.</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- good to know -->
+  <section class="sec sec--paper" id="know">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="know.eyebrow">Before you install</p>
+        <h2 data-i18n="know.title">Good to know</h2>
+        <p data-i18n="know.lead">The limits, stated up front — so nothing on this page is a surprise later.</p>
+      </div>
+
+      <div class="knows reveal">
+        <p class="know" data-i18n="k1">Android 7.0 or later, 64-bit ARM (arm64-v8a) devices only. Google Play shows it only to compatible devices.</p>
+        <p class="know" data-i18n="k2">Office, HWP/HWPX and EPUB layouts are approximate — complex CSS, fixed layouts and some fonts can look different from the source app.</p>
+        <p class="know" data-i18n="k3">DRM-protected EPUB and legacy .doc / .ppt files are not supported.</p>
+        <p class="know" data-i18n="k4">PDF text selection, search and password-protected files need Android 15 or later.</p>
+        <p class="know" data-i18n="k5">The optional packs are large; Wi-Fi and free storage are recommended.</p>
+        <p class="know" data-i18n="k6">Android only. There is no iOS version.</p>
+        <p class="know" data-i18n="k7">MyReader is new and made by one person. If a file renders badly, tell me the format and what went wrong.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ------------------------------------------------------------- support -->
+  <section class="sec sec--cream" id="support">
+    <div class="wrap">
+      <div class="cta-card reveal">
+        <h2 data-i18n="cta.title">Free, with no catch</h2>
+        <p class="lead" data-i18n="cta.lead">No account to create, no subscription, no ads. Install from Google Play and open a file.</p>
+        <div class="cta-actions">
+          <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.3 3.06c0-.83.9-1.35 1.62-.93l13.5 7.6c.72.4.72 1.44 0 1.85L5.92 21.9c-.72.41-1.62-.11-1.62-.94V3.06Z"/></svg>
+            <span>
+              <small data-i18n="cta.get">Get it on</small>
+              <strong>Google Play</strong>
+            </span>
+          </a>
+        </div>
+        <p class="cta-contact"><span data-i18n="cta.contact">Bug reports, files that won't open, or anything else:</span> <a href="mailto:jjwwww76@gmail.com">jjwwww76@gmail.com</a></p>
+        <p class="cta-maker" data-i18n="cta.maker">Made by Jarry Jeon — a one-person studio in South Korea.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <img src="assets/icon_myreader.png" width="30" height="30" alt="MyReader app icon" style="border-radius:8px">
+          <span>MyReader</span>
+        </a>
+        <p data-i18n="footer.tagline">A free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.site">This page</h4>
+        <ul>
+          <li><a href="#formats" data-i18n="nav.formats">Formats</a></li>
+          <li><a href="#voice" data-i18n="nav.voice">Read &amp; translate</a></li>
+          <li><a href="#screenshots" data-i18n="nav.shots">Screenshots</a></li>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="#know" data-i18n="nav.know">Good to know</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 data-i18n="footer.app">The app</h4>
+        <ul>
+          <li><a href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener" data-i18n="footer.play">Google Play listing</a></li>
+          <li><a href="mailto:jjwwww76@gmail.com" data-i18n="footer.mail">Email the developer</a></li>
+          <li><a href="#support" data-i18n="footer.support">Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="launch-badges" id="launch-badges" aria-label="Launch badges">
+      <!-- Launch badges placeholder -->
+      <!--
+        Add launch-site badges here once the app is listed, one link per line, e.g.:
+
+          <a href="https://fazier.com/launches/myreader" rel="noopener" target="_blank">
+            <img src="assets/badges/fazier.svg" alt="Featured on Fazier" height="48" loading="lazy">
+          </a>
+
+        Fazier, TinyLaunch, OpenHunts and Product Hunt all ask for a badge that links back
+        to the launch page. Put the badge files in assets/badges/. This block stays hidden
+        while it is empty.
+      -->
+    </div>
+
+    <div class="footer-bottom">
+      <span data-i18n="footer.rights">© 2026 MyReader · Jarry Jeon</span>
+      <span data-i18n="footer.legal">MyReader is not affiliated with Google. Google Play is a trademark of Google LLC.</span>
+    </div>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"MyReader",
+  "url":"https://hackerdjakodjo.github.io/myreader/",
+  "operatingSystem":"Android 7.0+",
+  "applicationCategory":"BooksApplication",
+  "description":"A free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comic archives. Reads aloud in 31 languages offline, with a live translation under every spoken sentence. No account, no ads, no developer server; documents stay on the device.",
+  "downloadUrl":"https://play.google.com/store/apps/details?id=com.myreader.reader",
+  "installUrl":"https://play.google.com/store/apps/details?id=com.myreader.reader",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "author":{"@type":"Person","name":"Jarry Jeon"},
+  "inLanguage":["en","ko"]
+}
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------ copy */
+  var I18N = {
+    en: {
+      "meta.title": "MyReader — free Android reader for PDF, Word, HWP, EPUB and comics, with 31-language read-aloud",
+      "meta.desc": "MyReader is a free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics. It reads aloud in 31 languages offline and shows a translation under every spoken sentence — no account, no ads, no server.",
+
+      "a11y.skip": "Skip to content",
+      "nav.aria": "Main",
+      "nav.formats": "Formats",
+      "nav.shots": "Screenshots",
+      "nav.voice": "Read & translate",
+      "nav.features": "Features",
+      "nav.privacy": "Privacy",
+      "nav.know": "Good to know",
+      "nav.get": "Get the app",
+
+      "hero.eyebrow": "Android document & comic reader",
+      "hero.title": "Every document you get.<br><em>Nothing leaves your phone.</em>",
+      "hero.lead": "MyReader is a free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics — no account, no ads, no server. It reads aloud in 31 languages, shows a translation under every sentence, and reads that translation back to you. All on the phone.",
+      "cta.get": "Get it on",
+      "hero.b1": "100% Free",
+      "hero.b2": "No Ads",
+      "hero.b3": "No Account",
+      "hero.b4": "Offline-First",
+      "hero.b5": "31-Language Voice",
+      "hero.req": "Android 7.0+ · 64-bit ARM (arm64-v8a) only",
+
+      "voice.eyebrow": "Read aloud & translate",
+      "voice.title": "It reads to you in 31 languages — and translates while it reads",
+      "voice.lead": "A voice pack on the phone reads any document aloud in a studio-quality voice. As it reads, the translation of each sentence appears at the bottom of the screen, and MyReader can read that translation back in the language you picked — no server, no separate translate app.",
+      "voice.cta": "See how it reads",
+      "voice.n1.t": "31 languages, offline",
+      "voice.n1.b": "The on-device voice pack speaks 31 languages. Pick a preset such as M2 · deep and calm at Studio quality, with a separate Chinese voice of about 60 MB.",
+      "voice.n2.t": "Speed, pitch and pauses",
+      "voice.n2.b": "Speech speed, tone & pitch and the pause between sentences are adjustable — a novel, a report and a manual do not read at the same pace.",
+      "voice.n3.t": "Live translation subtitles",
+      "voice.n3.b": "Each spoken sentence gets its translation at the bottom of the screen. Choose the translation language, the subtitle size and the tone — formal polite, for example.",
+      "voice.n4.t": "Translation read back to you",
+      "voice.n4.b": "Turn on translated voice and the translated sentence is read aloud in the selected language, so a foreign document can be followed by ear.",
+      "voice.n5.t": "Select text → instant offline translation",
+      "voice.n5.b": "Select any passage and translate it in place with the installed offline pack (about 2.5 GB). No Google Translate window, no upload.",
+      "voice.shot1.alt": "Voice settings: offline voice in 31 languages, studio-quality preset and Chinese voice",
+      "voice.shot2.alt": "Voice settings: translation subtitles, translation tone, translated voice, offline translation of selected text and reading options",
+      "voice.shotnote": "Voice settings, English UI — 31-language offline voice, translation subtitles and reading options.",
+      "voice.s1.t": "Keeps reading in the background",
+      "voice.s1.b": "with a stop button in the notification.",
+      "voice.s2.t": "Reading highlight",
+      "voice.s2.b": "follows the sentence being spoken.",
+      "voice.s3.t": "Page-turn sound",
+      "voice.s3.b": "as pages move, for paged documents and comics.",
+      "voice.s4.t": "Background music",
+      "voice.s4.b": "built-in reading tracks, such as “Sunlight on the Spine”.",
+
+      "formats.eyebrow": "Formats",
+      "formats.title": "The formats you actually get sent",
+      "formats.lead": "PDF and EPUB are the usual starting point. MyReader also opens Korean HWP/HWPX, Office files, plain text and comic archives — in one app, offline.",
+      "format.pdf": "Continuous scroll, 1×–5× zoom, page slider",
+      "format.docx": "Documents with tables, images and shapes",
+      "format.pptx": "Slides, with speaker notes",
+      "format.hwp": "Widely used in Korean offices and schools, opened offline",
+      "format.epub": "Reflowable ebooks, text mode included",
+      "format.txt": "Plain text, fitted to your screen",
+      "format.comics": "Paged or vertical webtoon, right-to-left",
+
+      "shots.eyebrow": "Screenshots",
+      "shots.title": "A closer look",
+      "shots.lead": "Captured from the app. The reading, voice and AI screens are the English interface; the comic, theme and contents screens are shown in Korean.",
+      "shots.e1": "Reading view — highlight any passage, then move by page slider, contents or bookmark",
+      "shots.e2": "Read aloud in 31 languages — offline voice, studio-quality presets",
+      "shots.e3": "Translated as it reads — subtitles, translated voice, tap-to-translate",
+      "shots.e4": "Optional Reading AI — explain the book, ask questions, save notes",
+      "shots.e1.alt": "MyReader reading view with a highlighted passage, page slider and bookmarks",
+      "shots.e2.alt": "Voice settings: 31-language offline voice with a studio-quality preset",
+      "shots.e3.alt": "Voice settings: translation subtitles, translated voice and offline translation of selected text",
+      "shots.e4.alt": "Reading AI panel answering a question about the open book",
+      "shots.prev": "Previous screenshots",
+      "shots.next": "Next screenshots",
+      "shots.region": "App screenshots",
+      "shots.s1": "Reading view — page slider, table of contents, bookmarks and display settings",
+      "shots.s2": "Text mode reflows a long document to the screen width",
+      "shots.s3": "Comic mode — paged or vertical, right-to-left",
+      "shots.s4": "Optional Reading AI — ask the book, save answers as notes",
+      "shots.s5": "Dark page theme for night reading",
+      "shots.s6": "13 page themes, font size, line spacing and alignment",
+      "shots.s7": "Table of contents with the current position",
+      "shots.s1.alt": "MyReader reading view with page slider, table of contents, bookmarks and display settings",
+      "shots.s2.alt": "Text mode showing a long document reflowed to the screen width",
+      "shots.s3.alt": "A comic archive opened in MyReader",
+      "shots.s4.alt": "Reading AI panel with a summary of the open book",
+      "shots.s5.alt": "MyReader reading view in a dark page theme",
+      "shots.s6.alt": "Display settings: theme, font size, line spacing and alignment",
+      "shots.s7.alt": "Table of contents sheet with the current position marked",
+
+      "features.eyebrow": "Features",
+      "features.title": "Built for reading, not for ads",
+      "features.lead": "What you get beyond just opening a file.",
+      "f1.title": "Book view",
+      "f1.body": "Dense PDF, Word, PowerPoint or HWP files can be rebuilt on the phone into a reflowable EPUB-style page, so the text fits your screen. The original file is never modified.",
+      "f2.title": "13 page themes",
+      "f2.body": "Day, night and paper tones with brightness, font, bold, alignment and line spacing. The screen can stay on while you read, and your last position comes back automatically.",
+      "f3.title": "Read aloud in 31 languages",
+      "f3.body": "The offline voice pack reads from the current page in 31 languages — studio-quality presets such as M2 · deep and calm, with speed, pitch and pause control, plus a separate Chinese voice. It keeps reading in the background, with a stop button in the notification.",
+      "f4.title": "On-device AI, optional",
+      "f4.body": "A free pack (Gemma 4 E2B + EmbeddingGemma, about 2.8 GB) indexes the book on the phone and answers questions, writes summaries and keeps notes. No credits, no subscription, no server round-trip.",
+      "f5.title": "Translation subtitles as it reads",
+      "f5.body": "Under each spoken sentence the translation appears live. Set the translation language, the subtitle size and the tone (formal polite, for example), and optionally have the translated sentence read aloud in that language.",
+      "f6.title": "Select text, translate instantly",
+      "f6.body": "Select a passage and translate it in place with the installed offline pack (about 2.5 GB) — inside the document, without opening Google Translate or sending the page anywhere.",
+
+      "also.title": "Also included",
+      "also.1": "Five highlight colours and bookmarks",
+      "also.2": "Recent documents and last-position restore",
+      "also.3": "Search and jump by page, table of contents or bookmark",
+      "also.4": "Comic paged and vertical modes, right-to-left, automatic margin crop",
+      "also.5": "Folder grouping for comic collections",
+      "also.6": "Opens files through Android's picker or open-with",
+      "also.7": "Reading highlight, page-turn sound and background music while reading",
+
+      "packs.title": "Heavy features are opt-in",
+      "packs.lead": "The base install stays light. Reading, search and read-aloud work without any pack; the translation subtitles and the translated voice need the translation pack. Nothing downloads unless you choose it.",
+      "pack1.name": "Offline voice",
+      "pack1.body": "Supertonic 3 voices, synthesised on the phone: presets such as M2 · deep and calm at Studio quality, with speed, pitch and pause control. Without it the device voice is used.",
+      "pack1.size": "31 languages · ~230 MB",
+      "packcn.name": "Chinese offline voice",
+      "packcn.body": "One dedicated Chinese voice, about 60 MB, so Chinese documents do not need the full 31-language pack.",
+      "packcn.size": "1 voice · ~60 MB",
+      "pack2.name": "Translation",
+      "pack2.body": "TranslateGemma, running on the device: live translation subtitles, the translated voice and instant translation of selected text. Without the pack — or if local translation fails — the Google Translate view opens.",
+      "pack2.size": "~2.5 GB",
+      "pack3.name": "Reading AI",
+      "pack3.body": "Gemma 4 E2B + EmbeddingGemma: index a book, ask it questions, summarise, keep notes and chat — all on the phone.",
+      "pack3.size": "~2.8 GB",
+
+      "privacy.eyebrow": "Privacy",
+      "privacy.title": "Your documents never leave your phone",
+      "privacy.lead": "There is no developer server to send them to. Parsing, rendering, reflowing, indexing and speech all happen on the device.",
+      "tradeoff.title": "The honest cost",
+      "tradeoff.body": "Nothing is stored in the cloud, so your reading position does not follow you to a new phone, and uninstalling the app deletes it. That is the price of keeping documents off a server.",
+      "p1": "No account, no ads, no analytics, no tracking.",
+      "p2": "Android cloud backup is off, so reading state is not uploaded to Google Drive.",
+      "p3": "No broad storage, location, camera, microphone, contacts, SMS or call-log permission. Files open only through Android's picker or an explicit open-with action.",
+      "p4": "Internet access is used only for features you choose: Google Translate, web references, AI answer reports and model downloads.",
+      "p5": "Google Play Data safety: no data collected, no data shared.",
+
+      "know.eyebrow": "Before you install",
+      "know.title": "Good to know",
+      "know.lead": "The limits, stated up front — so nothing on this page is a surprise later.",
+      "k1": "Android 7.0 or later, 64-bit ARM (arm64-v8a) devices only. Google Play shows it only to compatible devices.",
+      "k2": "Office, HWP/HWPX and EPUB layouts are approximate — complex CSS, fixed layouts and some fonts can look different from the source app.",
+      "k3": "DRM-protected EPUB and legacy .doc / .ppt files are not supported.",
+      "k4": "PDF text selection, search and password-protected files need Android 15 or later.",
+      "k5": "The optional packs are large; Wi-Fi and free storage are recommended.",
+      "k6": "Android only. There is no iOS version.",
+      "k7": "MyReader is new and made by one person. If a file renders badly, tell me the format and what went wrong.",
+
+      "cta.title": "Free, with no catch",
+      "cta.lead": "No account to create, no subscription, no ads. Install from Google Play and open a file.",
+      "cta.contact": "Bug reports, files that won't open, or anything else:",
+      "cta.maker": "Made by Jarry Jeon — a one-person studio in South Korea.",
+
+      "footer.tagline": "A free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics.",
+      "footer.site": "This page",
+      "footer.app": "The app",
+      "footer.play": "Google Play listing",
+      "footer.mail": "Email the developer",
+      "footer.support": "Support",
+      "footer.rights": "© 2026 MyReader · Jarry Jeon",
+      "footer.legal": "MyReader is not affiliated with Google. Google Play is a trademark of Google LLC."
+    },
+
+    ko: {
+      "meta.title": "마이 리더 — 무료 PDF·한글(HWP)·워드·EPUB·만화 뷰어 · 31개 언어 낭독·번역",
+      "meta.desc": "마이 리더는 PDF·워드·파워포인트·한글(HWP/HWPX)·EPUB·TXT·만화를 읽는 무료 안드로이드 리더입니다. 31개 언어 오프라인 낭독과 문장마다 번역 자막을 제공하며, 가입·광고·서버 없이 문서가 기기 안에서 열립니다.",
+
+      "a11y.skip": "본문으로 건너뛰기",
+      "nav.aria": "주요 메뉴",
+      "nav.formats": "지원 형식",
+      "nav.shots": "스크린샷",
+      "nav.voice": "낭독·번역",
+      "nav.features": "기능",
+      "nav.privacy": "개인정보",
+      "nav.know": "알아두실 점",
+      "nav.get": "앱 받기",
+
+      "hero.eyebrow": "안드로이드 문서·만화 리더",
+      "hero.title": "받은 문서는 다 열고,<br><em>아무것도 내보내지 않습니다.</em>",
+      "hero.lead": "마이 리더는 PDF·워드·파워포인트·한글(HWP/HWPX)·EPUB·TXT·만화를 읽는 무료 안드로이드 리더입니다. 가입도, 광고도, 서버도 없습니다. 31개 언어로 읽어 주고 문장마다 번역을 붙이며, 그 번역문을 다시 음성으로 들려줍니다.",
+      "cta.get": "다운로드",
+      "hero.b1": "100% 무료",
+      "hero.b2": "광고 없음",
+      "hero.b3": "가입 없음",
+      "hero.b4": "오프라인 우선",
+      "hero.b5": "31개 언어 낭독",
+      "hero.req": "Android 7.0 이상 · 64비트 ARM(arm64-v8a) 전용",
+
+      "voice.eyebrow": "낭독·번역",
+      "voice.title": "31개 언어로 읽어 주고, 읽는 문장마다 번역합니다",
+      "voice.lead": "기기에 받은 음성 팩이 스튜디오 음질로 문서를 읽어 줍니다. 읽는 동안 화면 아래에 문장마다 번역이 뜨고, 그 번역문을 고른 언어의 목소리로 다시 읽어 주기도 합니다. 서버도, 따로 번역 앱도 필요 없습니다.",
+      "voice.cta": "낭독·번역 보기",
+      "voice.n1.t": "31개 언어, 오프라인",
+      "voice.n1.b": "기기 안 음성 팩이 31개 언어를 읽습니다. M2 · 깊고 차분한 목소리 같은 프리셋을 스튜디오 음질로 고를 수 있고, 중국어는 약 60MB짜리 전용 음성을 따로 받습니다.",
+      "voice.n2.t": "속도·피치·문장 간 쉼",
+      "voice.n2.b": "말 속도와 톤·피치, 문장 사이 쉼을 조절합니다. 소설과 보고서, 설명서를 같은 속도로 읽을 수는 없으니까요.",
+      "voice.n3.t": "실시간 번역 자막",
+      "voice.n3.b": "읽는 문장마다 화면 아래에 번역이 붙습니다. 번역 언어와 자막 크기, 말투(예: 정중체)를 고를 수 있습니다.",
+      "voice.n4.t": "번역문을 음성으로",
+      "voice.n4.b": "번역 음성 낭독을 켜면 번역된 문장을 선택한 언어의 목소리로 읽어 줍니다. 외국어 문서를 귀로 따라갈 수 있습니다.",
+      "voice.n5.t": "선택한 텍스트 즉시 오프라인 번역",
+      "voice.n5.b": "문장을 골라 잡으면 설치된 오프라인 팩(약 2.5GB)으로 문서 안에서 바로 번역합니다. Google 번역 창도, 업로드도 없습니다.",
+      "voice.shot1.alt": "음성 설정: 31개 언어 오프라인 음성, 스튜디오 음질 프리셋, 중국어 음성",
+      "voice.shot2.alt": "음성 설정: 번역 자막, 번역 말투, 번역 음성, 선택 텍스트 오프라인 번역, 독서 옵션",
+      "voice.shotnote": "Voice settings 화면(영문 UI) — 31개 언어 오프라인 음성, 번역 자막, 독서 옵션.",
+      "voice.s1.t": "백그라운드 재생",
+      "voice.s1.b": "알림의 중지 버튼으로 멈춥니다.",
+      "voice.s2.t": "읽기 하이라이트",
+      "voice.s2.b": "읽고 있는 문장을 따라갑니다.",
+      "voice.s3.t": "책장 넘김 소리",
+      "voice.s3.b": "페이지가 넘어갈 때 소리를 냅니다.",
+      "voice.s4.t": "독서 배경음악",
+      "voice.s4.b": "‘Sunlight on the Spine’ 같은 기본 트랙.",
+
+      "formats.eyebrow": "지원 형식",
+      "formats.title": "실제로 받는 파일을 그대로",
+      "formats.lead": "PDF와 EPUB은 기본이고, 한글(HWP/HWPX)·오피스 문서·텍스트·만화 압축 파일까지 한 앱에서 오프라인으로 엽니다.",
+      "format.pdf": "연속 스크롤, 1×~5× 확대, 페이지 슬라이더",
+      "format.docx": "표·이미지·도형을 살린 워드 문서",
+      "format.pptx": "슬라이드와 발표자 노트",
+      "format.hwp": "관공서·회사·학교에서 널리 쓰는 한글 문서",
+      "format.epub": "흐르는 전자책, 텍스트 보기 지원",
+      "format.txt": "화면 폭에 맞춰 흐르는 텍스트",
+      "format.comics": "페이지·세로 웹툰, 우→좌 읽기",
+
+      "shots.eyebrow": "스크린샷",
+      "shots.title": "화면으로 보기",
+      "shots.lead": "앱에서 직접 캡처했습니다. 리더·음성·AI 화면은 영문 UI이고, 만화·테마·목차 화면은 한국어 UI입니다.",
+      "shots.e1": "읽기 화면 — 문장을 골라 하이라이트하고, 페이지·목차·북마크로 이동",
+      "shots.e2": "31개 언어 낭독 — 오프라인 음성, 스튜디오 음질 프리셋",
+      "shots.e3": "읽으면서 번역 — 번역 자막, 번역 음성, 선택 텍스트 즉시 번역",
+      "shots.e4": "선택형 독서 AI — 책 설명·질문·노트 저장",
+      "shots.e1.alt": "하이라이트한 문장과 페이지 슬라이더가 보이는 읽기 화면",
+      "shots.e2.alt": "음성 설정: 31개 언어 오프라인 음성과 스튜디오 음질 프리셋",
+      "shots.e3.alt": "음성 설정: 번역 자막, 번역 음성, 선택 텍스트 오프라인 번역",
+      "shots.e4.alt": "열린 책에 대해 답하는 독서 AI 화면",
+      "shots.prev": "이전 스크린샷",
+      "shots.next": "다음 스크린샷",
+      "shots.region": "앱 스크린샷",
+      "shots.s1": "읽기 화면 — 페이지 슬라이더, 목차, 북마크, 화면 설정",
+      "shots.s2": "텍스트 보기 — 긴 문서도 화면 폭에 맞춰 흐릅니다",
+      "shots.s3": "만화 보기 — 페이지·세로 모드, 우→좌 읽기",
+      "shots.s4": "선택형 독서 AI — 책에 질문하고 답을 노트로 저장",
+      "shots.s5": "밤에 읽기 좋은 어두운 테마",
+      "shots.s6": "13가지 페이지 테마, 글자 크기·줄 간격·정렬",
+      "shots.s7": "현재 위치가 표시되는 목차",
+      "shots.s1.alt": "페이지 슬라이더, 목차, 북마크, 화면 설정이 있는 읽기 화면",
+      "shots.s2.alt": "긴 문서가 화면 폭에 맞춰 흐르는 텍스트 보기",
+      "shots.s3.alt": "마이 리더에서 연 만화 파일",
+      "shots.s4.alt": "열린 책의 요약이 표시된 독서 AI 화면",
+      "shots.s5.alt": "어두운 페이지 테마의 읽기 화면",
+      "shots.s6.alt": "테마, 글자 크기, 줄 간격, 정렬을 고르는 화면 설정",
+      "shots.s7.alt": "현재 위치가 표시된 목차 화면",
+
+      "features.eyebrow": "기능",
+      "features.title": "광고가 아니라 읽기를 위해",
+      "features.lead": "파일을 여는 것에서 한 걸음 더 나아가는 기능들.",
+      "f1.title": "책처럼 보기",
+      "f1.body": "표가 빽빽한 PDF·워드·PPT·한글 문서를 기기 안에서 흐르는 EPUB 형태로 다시 만들어 화면에 맞춰 읽습니다. 원본 파일은 그대로 둡니다.",
+      "f2.title": "13가지 페이지 테마",
+      "f2.body": "낮·밤·종이 계열 테마에 밝기, 글꼴, 굵기, 정렬, 줄 간격까지. 읽는 동안 화면을 켜 둘 수 있고, 마지막 읽던 위치는 자동으로 돌아옵니다.",
+      "f3.title": "31개 언어 오프라인 낭독",
+      "f3.body": "오프라인 음성 팩이 현재 페이지부터 31개 언어로 읽습니다. M2 · 깊고 차분한 목소리 같은 스튜디오 음질 프리셋에 속도·피치·문장 간 쉼 조절, 중국어 전용 음성까지. 읽는 동안 백그라운드로 재생되고 알림에서 멈출 수 있습니다.",
+      "f4.title": "선택형 온디바이스 AI",
+      "f4.body": "무료 팩(Gemma 4 E2B + EmbeddingGemma, 약 2.8GB)을 받으면 책을 기기에서 색인해 질문에 답하고, 요약하고, 노트로 남깁니다. 크레딧도 구독도, 서버 왕복도 없습니다.",
+      "f5.title": "읽으면서 번역 자막",
+      "f5.body": "읽는 문장마다 화면 아래에 번역이 실시간으로 붙습니다. 번역 언어와 자막 크기, 말투(예: 정중체)를 고르고, 원하면 번역문을 그 언어의 목소리로 읽어 줍니다.",
+      "f6.title": "선택하면 바로 번역",
+      "f6.body": "문장을 골라 잡으면 설치된 오프라인 팩(약 2.5GB)으로 문서 안에서 바로 번역합니다. Google 번역을 열지 않고, 문서를 어디로 보내지도 않습니다.",
+
+      "also.title": "그 밖에",
+      "also.1": "5색 하이라이트와 북마크",
+      "also.2": "최근 문서, 마지막 읽은 위치 복원",
+      "also.3": "페이지·목차·북마크로 검색하고 이동",
+      "also.4": "만화 페이지·세로 모드, 우→좌 읽기, 여백 자동 자르기",
+      "also.5": "만화 모음을 폴더별로 묶어 보기",
+      "also.6": "안드로이드 파일 선택기나 '연결 프로그램'으로 열기",
+      "also.7": "읽기 하이라이트, 책장 넘김 소리, 독서 배경음악",
+
+      "packs.title": "무거운 기능은 선택형",
+      "packs.lead": "기본 설치는 가볍게 유지됩니다. 팩이 없어도 읽기·검색·낭독은 되고, 번역 자막과 번역 음성에는 번역 팩이 필요합니다. 직접 고르기 전에는 아무것도 내려받지 않습니다.",
+      "pack1.name": "오프라인 음성",
+      "pack1.body": "Supertonic 3 음성을 기기에서 합성합니다. M2 · 깊고 차분한 목소리 같은 프리셋을 스튜디오 음질로, 속도·피치·쉼 조절까지. 없으면 기기 TTS 목소리를 씁니다.",
+      "pack1.size": "31개 언어 · 약 230MB",
+      "packcn.name": "중국어 오프라인 음성",
+      "packcn.body": "중국어 전용 음성 하나, 약 60MB. 중국어 문서를 위해 31개 언어 팩 전체를 받을 필요는 없습니다.",
+      "packcn.size": "1개 음성 · 약 60MB",
+      "pack2.name": "번역",
+      "pack2.body": "TranslateGemma를 기기에서 실행합니다. 실시간 번역 자막, 번역 음성, 선택 텍스트 즉시 번역에 쓰입니다. 팩이 없거나 기기 번역이 실패하면 Google 번역 화면이 열립니다.",
+      "pack2.size": "약 2.5GB",
+      "pack3.name": "독서 AI",
+      "pack3.body": "Gemma 4 E2B + EmbeddingGemma. 책 색인, 질문, 요약, 노트, 대화를 모두 기기에서 합니다.",
+      "pack3.size": "약 2.8GB",
+
+      "privacy.eyebrow": "개인정보",
+      "privacy.title": "문서는 폰 밖으로 나가지 않습니다",
+      "privacy.lead": "문서를 보낼 개발자 서버가 없습니다. 분석·렌더링·재배치·색인·낭독이 모두 기기 안에서 일어납니다.",
+      "tradeoff.title": "솔직한 대가",
+      "tradeoff.body": "클라우드에 아무것도 저장하지 않으므로, 폰을 바꾸면 읽던 위치가 따라가지 않고 앱을 지우면 함께 사라집니다. 문서를 서버에 두지 않는 대가입니다.",
+      "p1": "계정·광고·분석·트래킹이 없습니다.",
+      "p2": "안드로이드 클라우드 백업이 꺼져 있어 읽기 기록이 Google Drive로 올라가지 않습니다.",
+      "p3": "저장소 전체 접근, 위치, 카메라, 마이크, 연락처, SMS, 통화 기록 권한을 요청하지 않습니다. 파일은 안드로이드 파일 선택기나 직접 고른 '연결 프로그램'으로만 열립니다.",
+      "p4": "인터넷은 직접 고른 기능에만 씁니다. Google 번역, 웹 참고, AI 답변 신고, 모델 다운로드입니다.",
+      "p5": "Google Play 데이터 보안: 수집된 데이터 없음, 공유된 데이터 없음.",
+
+      "know.eyebrow": "설치 전에",
+      "know.title": "알아두실 점",
+      "know.lead": "한계는 미리 적어 둡니다. 나중에 실망할 일이 없도록요.",
+      "k1": "Android 7.0 이상, 64비트 ARM(arm64-v8a) 기기 전용입니다. Google Play에서도 호환 기기에만 보입니다.",
+      "k2": "워드·PPT·한글·EPUB 레이아웃은 원본 앱과 100% 같지 않은 근사 렌더링입니다. 복잡한 CSS, 고정 레이아웃, 일부 글꼴은 다르게 보일 수 있습니다.",
+      "k3": "DRM이 걸린 EPUB와 예전 .doc/.ppt 파일은 지원하지 않습니다.",
+      "k4": "PDF 글자 선택·검색과 암호가 걸린 PDF는 Android 15 이상에서 지원합니다.",
+      "k5": "선택형 팩은 용량이 큽니다. Wi-Fi와 여유 저장 공간을 권장합니다.",
+      "k6": "안드로이드 전용입니다. iOS 판은 없습니다.",
+      "k7": "출시한 지 얼마 되지 않은 1인 개발 앱입니다. 문서가 깨져 보이면 파일 형식과 증상을 알려 주세요.",
+
+      "cta.title": "조건 없는 무료",
+      "cta.lead": "만들 계정도, 구독도, 광고도 없습니다. Google Play에서 설치하고 파일을 열어 보세요.",
+      "cta.contact": "안 열리는 파일, 깨져 보이는 문서, 그 밖의 문의:",
+      "cta.maker": "대한민국에서 혼자 만드는 1인 개발 앱입니다. 만든 사람: Jarry Jeon",
+
+      "footer.tagline": "PDF·워드·파워포인트·한글(HWP/HWPX)·EPUB·TXT·만화를 읽는 무료·광고 없는 안드로이드 리더.",
+      "footer.site": "이 페이지",
+      "footer.app": "앱",
+      "footer.play": "Google Play 페이지",
+      "footer.mail": "개발자에게 메일",
+      "footer.support": "지원·문의",
+      "footer.rights": "© 2026 MyReader · Jarry Jeon",
+      "footer.legal": "MyReader는 Google과 무관합니다. Google Play는 Google LLC의 상표입니다."
+    }
+  };
+
+  var STORAGE_KEY = "myreader-lang";
+  var langButtons = document.querySelectorAll(".lang button");
+
+  function applyLang(lang) {
+    var dict = I18N[lang] || I18N.en;
+
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      if (dict[key] !== undefined) el.textContent = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-html");
+      if (dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll("[data-i18n-alt]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-alt");
+      if (dict[key] !== undefined) el.setAttribute("alt", dict[key]);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-aria");
+      if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
+    });
+
+    if (dict["meta.title"]) document.title = dict["meta.title"];
+    var desc = document.querySelector('meta[name="description"]');
+    if (desc && dict["meta.desc"]) desc.setAttribute("content", dict["meta.desc"]);
+
+    langButtons.forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
+    });
+
+    try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+  applyLang(saved === "ko" ? "ko" : "en");
+
+  langButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      applyLang(btn.getAttribute("data-lang"));
+    });
+  });
+
+  /* ------------------------------------------------------- screenshot strip */
+  var track = document.getElementById("shotsTrack");
+  var prev = document.getElementById("shotsPrev");
+  var next = document.getElementById("shotsNext");
+
+  if (track && prev && next) {
+    function step() {
+      var first = track.querySelector(".shot");
+      if (!first) return 320;
+      var styles = getComputedStyle(track);
+      var gap = parseFloat(styles.columnGap || styles.gap || 22) || 22;
+      return first.getBoundingClientRect().width + gap;
+    }
+    function updateNav() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max;
+    }
+    prev.addEventListener("click", function () {
+      track.scrollBy({ left: -step(), behavior: "smooth" });
+    });
+    next.addEventListener("click", function () {
+      track.scrollBy({ left: step(), behavior: "smooth" });
+    });
+    track.addEventListener("scroll", function () {
+      window.requestAnimationFrame(updateNav);
+    }, { passive: true });
+    window.addEventListener("resize", updateNav);
+    updateNav();
+  }
+
+  /* ------------------------------------------------------- reveal on scroll */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var targets = document.querySelectorAll(".reveal");
+
+  if (reduce || !("IntersectionObserver" in window)) {
+    targets.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
