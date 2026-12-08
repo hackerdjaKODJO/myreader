@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# MyReader — 마이 리더 landing page
+Sitemap: https://hackerdjakodjo.github.io/myreader/sitemap.xml

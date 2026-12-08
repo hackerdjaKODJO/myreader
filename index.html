@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MyReader — free Android reader for PDF, Word, HWP, EPUB &amp; comics, with 31-language read-aloud</title>
-<meta name="description" content="MyReader is a free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics. It reads aloud in 31 languages offline and shows a translation under every spoken sentence — no account, no ads, no server.">
+<title>마이 리더 MyReader — 무료 PDF·HWP·EPUB 뷰어 · 광고 없는 최고의 이북리더 · 외국어 원서 31개 언어 번역 낭독</title>
+<meta name="description" content="광고 없는 최고의 이북리더, 마이 리더. EPUB·PDF·한글(HWP/HWPX)·워드·만화를 열고, 외국어 원서와 문서를 번역해 31개 언어로 무료 오프라인 TTS 낭독합니다. 가입·서버 없이 기기에서만. Free ad-free ebook &amp; PDF reader.">
+<meta name="keywords" content="무료 PDF 뷰어, 광고 없는 한글 HWP/HWPX 리더, 31개 언어 TTS 낭독, 외국어 원서 번역 낭독, 다국어 오프라인 낭독, 이북리더, 전자책 뷰어, EPUB 뷰어, 최고의 이북리더, EPUB reader, best ad-free ebook reader, free PDF viewer, HWP viewer, Android ebook reader, translate and read aloud in 31 languages">
+<meta name="author" content="Jarry Jeon">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
 <meta name="theme-color" content="#2E4A3F">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://hackerdjakodjo.github.io/myreader/">
@@ -12,15 +15,19 @@
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MyReader">
-<meta property="og:title" content="MyReader — free Android reader with 31-language read-aloud and live translation">
-<meta property="og:description" content="PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics in one free Android app — read aloud in 31 languages offline, with a translation under every sentence. No account, no ads, no server.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="마이 리더 MyReader — 무료 PDF·HWP·EPUB 뷰어, 광고 없는 최고의 이북리더">
+<meta property="og:description" content="EPUB·PDF·한글(HWP/HWPX)·만화를 한 앱에서. 외국어 원서·문서를 번역해 31개 언어로 오프라인 낭독(TTS)하는, 광고 없는 최고의 이북리더. 가입·서버 없이 기기에서만. Free ad-free ebook &amp; PDF reader.">
 <meta property="og:image" content="https://hackerdjakodjo.github.io/myreader/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="마이 리더 MyReader — 광고 없는 무료 안드로이드 이북리더·PDF·HWP 뷰어">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MyReader — free Android reader with 31-language read-aloud">
-<meta name="twitter:description" content="PDF, Word, HWP/HWPX, EPUB, TXT and comics in one app — read aloud in 31 languages offline, with a translation under every sentence. No account, no ads, no server.">
+<meta name="twitter:title" content="마이 리더 MyReader — 광고 없는 최고의 이북리더 · 무료 PDF·HWP·EPUB 뷰어">
+<meta name="twitter:description" content="외국어 원서·문서를 번역해 31개 언어로 오프라인 낭독(TTS). EPUB·PDF·한글(HWP/HWPX)·만화를 한 앱에서, 광고 없이. Free ad-free ebook &amp; PDF reader.">
 <meta name="twitter:image" content="https://hackerdjakodjo.github.io/myreader/assets/og-image.png">
+<meta name="twitter:image:alt" content="마이 리더 MyReader — 광고 없는 무료 안드로이드 이북리더·PDF·HWP 뷰어">
 
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon_myreader.png">
@@ -984,17 +991,50 @@ section{position:relative}
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
-  "@type":"SoftwareApplication",
-  "name":"MyReader",
-  "url":"https://hackerdjakodjo.github.io/myreader/",
-  "operatingSystem":"Android 7.0+",
-  "applicationCategory":"BooksApplication",
-  "description":"A free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comic archives. Reads aloud in 31 languages offline, with a live translation under every spoken sentence. No account, no ads, no developer server; documents stay on the device.",
-  "downloadUrl":"https://play.google.com/store/apps/details?id=com.myreader.reader",
-  "installUrl":"https://play.google.com/store/apps/details?id=com.myreader.reader",
-  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
-  "author":{"@type":"Person","name":"Jarry Jeon"},
-  "inLanguage":["en","ko"]
+  "@graph":[
+    {
+      "@type":"SoftwareApplication",
+      "@id":"https://hackerdjakodjo.github.io/myreader/#app",
+      "name":"MyReader",
+      "alternateName":["마이 리더", "MyReader — ad-free ebook, PDF and HWP reader"],
+      "url":"https://hackerdjakodjo.github.io/myreader/",
+      "operatingSystem":"Android 7.0+",
+      "applicationCategory":"BooksApplication",
+      "applicationSubCategory":"E-book reader",
+      "description":"마이 리더(MyReader)는 광고 없는 최고의 이북리더이자 무료 PDF·한글(HWP/HWPX)·워드·EPUB·만화 뷰어입니다. 외국어 원서와 문서를 번역해 31개 언어로 오프라인 TTS 낭독하고 문장마다 번역 자막을 보여 주며, 가입·광고·서버 없이 문서가 기기 안에서 열립니다. The best ad-free ebook reader for Android: a free PDF, HWP/HWPX, Word, PowerPoint, EPUB, TXT and comic viewer that translates foreign books and documents and reads them aloud offline in 31 languages.",
+      "keywords":"무료 PDF 뷰어, 광고 없는 한글 HWP/HWPX 리더, 31개 언어 TTS 낭독, 외국어 원서 번역 낭독, 다국어 오프라인 낭독, 이북리더, 전자책 뷰어, EPUB 뷰어, EPUB reader, best ad-free ebook reader, free PDF viewer, HWP viewer, Android ebook reader, translate and read aloud in 31 languages",
+      "image":"https://hackerdjakodjo.github.io/myreader/assets/icon_myreader.png",
+      "screenshot":[
+        "https://hackerdjakodjo.github.io/myreader/assets/screenshot_en_01.png",
+        "https://hackerdjakodjo.github.io/myreader/assets/screenshot_en_02.png",
+        "https://hackerdjakodjo.github.io/myreader/assets/screenshot_en_03.png",
+        "https://hackerdjakodjo.github.io/myreader/assets/voice_settings_01.png"
+      ],
+      "featureList":[
+        "Free PDF, HWP/HWPX, Word, PowerPoint, EPUB, TXT and comic viewer",
+        "Ad-free e-book reader with no account and no server",
+        "Offline text-to-speech read-aloud in 31 languages",
+        "Translates foreign books and documents, then reads the translation aloud",
+        "Live translation under every spoken sentence",
+        "Documents stay on the device"
+      ],
+      "isAccessibleForFree":true,
+      "downloadUrl":"https://play.google.com/store/apps/details?id=com.myreader.reader",
+      "installUrl":"https://play.google.com/store/apps/details?id=com.myreader.reader",
+      "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},
+      "author":{"@type":"Person","name":"Jarry Jeon"},
+      "publisher":{"@type":"Person","name":"Jarry Jeon"},
+      "inLanguage":["en","ko"]
+    },
+    {
+      "@type":"WebSite",
+      "@id":"https://hackerdjakodjo.github.io/myreader/#website",
+      "url":"https://hackerdjakodjo.github.io/myreader/",
+      "name":"MyReader — 마이 리더",
+      "description":"광고 없는 무료 이북리더 · PDF·한글(HWP/HWPX)·EPUB 뷰어와 31개 언어 오프라인 낭독",
+      "inLanguage":"ko"
+    }
+  ]
 }
 </script>
 
@@ -1005,8 +1045,8 @@ section{position:relative}
   /* ------------------------------------------------------------ copy */
   var I18N = {
     en: {
-      "meta.title": "MyReader — free Android reader for PDF, Word, HWP, EPUB and comics, with 31-language read-aloud",
-      "meta.desc": "MyReader is a free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics. It reads aloud in 31 languages offline and shows a translation under every spoken sentence — no account, no ads, no server.",
+      "meta.title": "MyReader — free PDF, HWP & EPUB viewer · best ad-free ebook reader · 31-language read-aloud",
+      "meta.desc": "The best ad-free ebook reader for Android: a free PDF, HWP/HWPX, Word, PowerPoint, EPUB, TXT and comic viewer that translates foreign books and documents and reads them aloud offline in 31 languages — no account, no ads, no server.",
 
       "a11y.skip": "Skip to content",
       "nav.aria": "Main",
@@ -1173,8 +1213,8 @@ section{position:relative}
     },
 
     ko: {
-      "meta.title": "마이 리더 — 무료 PDF·한글(HWP)·워드·EPUB·만화 뷰어 · 31개 언어 낭독·번역",
-      "meta.desc": "마이 리더는 PDF·워드·파워포인트·한글(HWP/HWPX)·EPUB·TXT·만화를 읽는 무료 안드로이드 리더입니다. 31개 언어 오프라인 낭독과 문장마다 번역 자막을 제공하며, 가입·광고·서버 없이 문서가 기기 안에서 열립니다.",
+      "meta.title": "마이 리더 — 무료 PDF·HWP·EPUB 뷰어 · 광고 없는 최고의 이북리더 · 외국어 원서 31개 언어 번역 낭독",
+      "meta.desc": "광고 없는 최고의 이북리더, 마이 리더. EPUB·PDF·한글(HWP/HWPX)·워드·만화를 읽고, 외국어 원서와 문서를 번역해 31개 언어로 오프라인 낭독(TTS)하며 문장마다 번역 자막을 보여 줍니다. 가입·광고·서버 없이 문서가 기기 안에서 열립니다.",
 
       "a11y.skip": "본문으로 건너뛰기",
       "nav.aria": "주요 메뉴",

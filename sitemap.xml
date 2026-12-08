@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://hackerdjakodjo.github.io/myreader/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/og-image.png</image:loc>
+      <image:title>마이 리더 MyReader — 광고 없는 무료 이북리더·PDF·HWP 뷰어</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/screenshot_en_01.png</image:loc>
+      <image:title>MyReader reader screen — PDF, HWP, EPUB and comics</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/screenshot_en_02.png</image:loc>
+      <image:title>MyReader read-aloud with translation under every sentence</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/voice_settings_01.png</image:loc>
+      <image:title>MyReader offline voice settings — 31 languages</image:title>
+    </image:image>
+  </url>
+</urlset>
