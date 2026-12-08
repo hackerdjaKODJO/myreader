@@ -1384,7 +1384,7 @@ section{position:relative}
   var STORAGE_KEY = "myreader-lang";
   var langButtons = document.querySelectorAll(".lang button");
 
-  function applyLang(lang) {
+  function applyLang(lang, userChose) {
     var dict = I18N[lang] || I18N.en;
 
     document.documentElement.lang = lang;
@@ -1406,9 +1406,14 @@ section{position:relative}
       if (dict[key] !== undefined) el.setAttribute("aria-label", dict[key]);
     });
 
-    if (dict["meta.title"]) document.title = dict["meta.title"];
-    var desc = document.querySelector('meta[name="description"]');
-    if (desc && dict["meta.desc"]) desc.setAttribute("content", dict["meta.desc"]);
+    /* The <head> already carries the crawlable bilingual title and description.
+       Only a language the visitor picks themselves replaces them, so search
+       crawlers and no-JS clients keep the server-sent Korean/English copy. */
+    if (userChose) {
+      if (dict["meta.title"]) document.title = dict["meta.title"];
+      var desc = document.querySelector('meta[name="description"]');
+      if (desc && dict["meta.desc"]) desc.setAttribute("content", dict["meta.desc"]);
+    }
 
     langButtons.forEach(function (btn) {
       btn.setAttribute("aria-pressed", String(btn.getAttribute("data-lang") === lang));
@@ -1423,7 +1428,7 @@ section{position:relative}
 
   langButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
-      applyLang(btn.getAttribute("data-lang"));
+      applyLang(btn.getAttribute("data-lang"), true);
     });
   });
 
