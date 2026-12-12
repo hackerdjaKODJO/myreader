@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안드로이드에서 광고 없이 무료로 HWP·PDF 여는 법 (2026) | 마이 리더</title>
+<meta name="description" content="폰에서 한글(HWP·HWPX) 파일이 안 열릴 때, 광고·회원가입·서버 업로드 없이 무료로 여는 방법을 정리했습니다. 안드로이드에서 HWP·PDF·DOCX를 열고 읽는 순서, 자주 막히는 지점과 한계까지.">
+<meta name="keywords" content="무료 hwp 뷰어, 안드로이드 hwp 열기, hwp 뷰어 앱, hwpx 뷰어, 폰에서 한글 보기, 무료 pdf 뷰어, 광고 없는 뷰어, 한글 문서 안드로이드">
+<meta name="author" content="Jarry Jeon">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#2E4A3F">
+<link rel="canonical" href="https://hackerdjakodjo.github.io/myreader/guides/android-free-hwp-viewer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MyReader">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://hackerdjakodjo.github.io/myreader/guides/android-free-hwp-viewer.html">
+<meta property="og:title" content="안드로이드에서 광고 없이 무료로 HWP·PDF 여는 법 (2026)">
+<meta property="og:description" content="폰에서 HWP가 안 열릴 때. 광고·회원가입·서버 업로드 없이 한글(HWP·HWPX)과 PDF를 여는 세 가지 방법과 마이 리더로 여는 순서.">
+<meta property="og:image" content="https://hackerdjakodjo.github.io/myreader/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="안드로이드에서 광고 없이 무료로 HWP·PDF 여는 법">
+<meta name="twitter:description" content="HWP·HWPX·PDF를 폰에서, 광고도 가입도 서버 업로드도 없이 여는 방법.">
+<meta name="twitter:image" content="https://hackerdjakodjo.github.io/myreader/assets/og-image.png">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/icon_myreader.png">
+<link rel="stylesheet" href="guide.css">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"Article",
+      "@id":"https://hackerdjakodjo.github.io/myreader/guides/android-free-hwp-viewer.html#article",
+      "headline":"안드로이드에서 광고 없이 무료로 HWP·PDF 여는 법",
+      "description":"폰에서 한글(HWP·HWPX) 파일이 안 열릴 때, 광고·회원가입·서버 업로드 없이 무료로 여는 방법과 마이 리더로 여는 순서.",
+      "inLanguage":"ko",
+      "datePublished":"2026-12-13",
+      "dateModified":"2026-12-13",
+      "author":{"@type":"Person","name":"Jarry Jeon","url":"https://hackerdjakodjo.github.io/myreader/"},
+      "publisher":{"@type":"Organization","name":"MyReader","logo":{"@type":"ImageObject","url":"https://hackerdjakodjo.github.io/myreader/assets/icon_myreader.png"}},
+      "image":"https://hackerdjakodjo.github.io/myreader/assets/screenshot_02.png",
+      "mainEntityOfPage":{"@type":"WebPage","@id":"https://hackerdjakodjo.github.io/myreader/guides/android-free-hwp-viewer.html"},
+      "about":{"@type":"SoftwareApplication","name":"마이 리더 MyReader","applicationCategory":"BooksApplication","operatingSystem":"Android 7.0+","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://play.google.com/store/apps/details?id=com.myreader.reader"}
+    },
+    {
+      "@type":"BreadcrumbList",
+      "itemListElement":[
+        {"@type":"ListItem","position":1,"name":"마이 리더","item":"https://hackerdjakodjo.github.io/myreader/"},
+        {"@type":"ListItem","position":2,"name":"가이드","item":"https://hackerdjakodjo.github.io/myreader/index.html#guides"},
+        {"@type":"ListItem","position":3,"name":"안드로이드에서 무료로 HWP·PDF 여는 법","item":"https://hackerdjakodjo.github.io/myreader/guides/android-free-hwp-viewer.html"}
+      ]
+    },
+    {
+      "@type":"FAQPage",
+      "mainEntity":[
+        {"@type":"Question","name":"마이 리더는 정말 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"네. 광고, 구독, 인앱 결제, 계정 가입이 없습니다. 31개 언어 오프라인 음성 팩과 번역 팩 같은 선택형 기능도 추가 결제 없이 받을 수 있고, 받기 전에는 아무것도 내려받지 않습니다."}},
+        {"@type":"Question","name":"HWP 파일의 표나 글꼴이 원본과 다르게 보입니다.","acceptedAnswer":{"@type":"Answer","text":"마이 리더는 한글(HWP·HWPX)을 기기 안에서 근사 렌더링합니다. 복잡한 표, 고정 레이아웃, 특수 글꼴은 원본 한글과 똑같이 나오지 않을 수 있습니다. 문서 내용을 확인하는 용도로는 충분하지만, 인쇄용 최종 확인이 필요하면 PC의 한글에서 열어 보세요."}},
+        {"@type":"Question","name":"회사 문서를 앱에 올려도 괜찮나요?","acceptedAnswer":{"@type":"Answer","text":"마이 리더에는 문서를 받는 개발자 서버가 없습니다. 문서 해석·렌더링·낭독·번역이 모두 기기 안에서 일어나고, 앱은 저장소 전체 접근 권한도 요청하지 않습니다. 안드로이드 파일 선택기로 직접 고른 파일만 엽니다."}},
+        {"@type":"Question","name":"예전 .doc, .ppt 파일도 열리나요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 구형 .doc/.ppt 형식과 DRM이 걸린 EPUB은 지원하지 않습니다. PC에서 .docx/.pptx로 저장한 뒤 열어 주세요."}},
+        {"@type":"Question","name":"아이폰에서는 쓸 수 없나요?","acceptedAnswer":{"@type":"Answer","text":"마이 리더는 안드로이드 전용입니다. iOS 판은 없습니다."}}
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <img src="../assets/icon_myreader.png" width="30" height="30" alt="마이 리더 앱 아이콘">
+      <span>MyReader</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="../index.html#formats">지원 형식</a>
+      <a href="../index.html#voice">낭독·번역</a>
+      <a href="../index.html#guides">가이드</a>
+      <a href="../index.html#privacy">개인정보</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-cta" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">앱 받기</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<article>
+  <div class="art-hero">
+    <div class="wrap">
+      <div class="art-wrap">
+        <nav class="crumbs" aria-label="위치">
+          <a href="../index.html">마이 리더</a><span>/</span><a href="../index.html#guides">가이드</a><span>/</span>HWP·PDF 무료로 열기
+        </nav>
+        <p class="eyebrow">실사용 가이드 · 한글 문서</p>
+        <h1>안드로이드에서 광고 없이 무료로 <em>HWP·PDF</em> 여는 법</h1>
+        <p class="lead">관공서 공고문, 회사 양식, 학교 자료는 대부분 한글(HWP/HWPX)입니다. PC에서는 그냥 열리는데 폰에서는 "이 파일을 열 앱이 없습니다"가 뜨죠. 폰에서 HWP와 PDF를 광고도, 회원가입도, 서버 업로드도 없이 여는 방법을 정리했습니다.</p>
+        <div class="art-meta">
+          <span>글 Jarry Jeon</span>
+          <span>2026년 12월 13일</span>
+          <span>읽는 시간 약 7분</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="art-main">
+    <div class="wrap">
+      <div class="art-wrap">
+
+        <nav class="toc" aria-label="목차">
+          <h2>이 글에서 다루는 것</h2>
+          <ol>
+            <li><a href="#why">1. 폰에서 HWP가 안 열리는 이유</a></li>
+            <li><a href="#options">2. 무료로 여는 세 가지 방법 비교</a></li>
+            <li><a href="#how">3. 마이 리더로 HWP·PDF 여는 순서</a></li>
+            <li><a href="#reading">4. 열고 나서 읽기 좋게 만드는 도구</a></li>
+            <li><a href="#problems">5. 자주 막히는 지점 6가지</a></li>
+            <li><a href="#privacy">6. 문서는 어디로 가는가</a></li>
+            <li><a href="#faq">7. 자주 묻는 질문</a></li>
+          </ol>
+        </nav>
+
+        <div class="art-body" style="margin-top:26px">
+
+          <h2 id="why">1. 폰에서 HWP가 안 열리는 이유</h2>
+          <p>HWP와 HWPX는 한글과컴퓨터의 문서 형식입니다. PDF처럼 어디서나 열리는 공개 표준이 아니라서, 안드로이드에 기본으로 들어 있는 뷰어가 없습니다. 그래서 카카오톡이나 메일로 받은 <strong>.hwp 파일을 누르면 "열 수 있는 앱이 없습니다"</strong>가 뜨거나, 파일 관리자에서 아이콘만 회색으로 보입니다.</p>
+          <p>해결책은 결국 "HWP를 읽을 수 있는 앱을 하나 고르는 것"입니다. 그런데 고를 때 걸리는 것이 몇 가지 있습니다.</p>
+          <ul>
+            <li><strong>광고</strong> — 문서를 열 때마다 전면 광고가 뜨면 급할 때 특히 괴롭습니다.</li>
+            <li><strong>가입</strong> — 계정을 만들어야 열리는 앱도 있습니다.</li>
+            <li><strong>서버 업로드</strong> — 클라우드에서 변환하는 방식은 회사 문서나 계약서를 남의 서버에 올리게 됩니다.</li>
+            <li><strong>호환성</strong> — 표·도형·특수 글꼴이 많은 한글 문서는 앱마다 보이는 모습이 다릅니다.</li>
+          </ul>
+          <p>이 글은 이 네 가지를 기준으로 비교하고, 무료이면서 문서가 기기 밖으로 나가지 않는 방법을 중심으로 설명합니다.</p>
+
+          <h2 id="options">2. 무료로 여는 세 가지 방법 비교</h2>
+          <p>안드로이드에서 HWP를 무료로 여는 길은 크게 세 가지입니다. 각각 장단점이 분명하니 상황에 맞게 고르면 됩니다.</p>
+
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>방법</th>
+                  <th>비용</th>
+                  <th>광고·가입</th>
+                  <th>문서 위치</th>
+                  <th>HWP 호환성</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>한컴오피스 뷰어</strong><br>(한글과컴퓨터 공식)</td>
+                  <td>무료</td>
+                  <td>앱 버전에 따라 가입·광고·데이터 수집 안내가 있음</td>
+                  <td>기기 안</td>
+                  <td>원본 앱이라 가장 정확</td>
+                </tr>
+                <tr>
+                  <td><strong>클라우드 미리보기</strong><br>(구글 드라이브 등)</td>
+                  <td>무료(용량 제한)</td>
+                  <td>구글 계정 필요</td>
+                  <td>내 문서가 클라우드 서버로 업로드됨</td>
+                  <td>HWP는 기본 지원이 아니라 미리보기가 안 되거나 깨질 수 있음</td>
+                </tr>
+                <tr>
+                  <td><strong>마이 리더</strong><br>(이 페이지의 앱)</td>
+                  <td>무료</td>
+                  <td>광고·계정·구독 없음</td>
+                  <td>기기 안에서만 열림(서버 전송 없음)</td>
+                  <td>근사 렌더링 — 복잡한 표·특수 글꼴은 다를 수 있음</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note">
+            <b>어떤 걸 고르면 될까요?</b>
+            <p>인쇄할 최종 원본을 픽셀 단위로 확인해야 한다면 공식 뷰어나 PC의 한글이 가장 확실합니다. 반대로 <strong>받은 문서를 빠르게 읽고, 필요하면 귀로 듣고, 외국어로 번역까지 하고 싶다면</strong> 마이 리더가 편합니다. 둘을 같이 설치해 두고 상황에 따라 쓰는 것도 좋은 방법입니다.</p>
+          </div>
+
+          <h2 id="how">3. 마이 리더로 HWP·PDF 여는 순서</h2>
+          <p>설치부터 문서가 열릴 때까지 1분이면 끝납니다. 준비물은 안드로이드 7.0 이상, 64비트 ARM(arm64-v8a) 기기뿐입니다.</p>
+
+          <ol>
+            <li><strong>Google Play에서 설치</strong> — 스토어에서 "마이리더"를 검색하거나 <a href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">앱 페이지</a>에서 설치합니다. 설치 후 로그인 화면은 없습니다.</li>
+            <li><strong>파일을 폰에 저장</strong> — 카카오톡으로 받은 파일은 대화방에서 파일을 길게 눌러 <em>기기에 저장</em>을 누르면 <code>Downloads</code> 폴더에 들어갑니다. 메일 첨부는 다운로드 버튼, 클라우드에 있는 파일은 "오프라인 사용"으로 내려받으면 됩니다.</li>
+            <li><strong>앱에서 열기</strong> — 앱을 열고 파일 열기 버튼을 누르면 안드로이드 기본 파일 선택기가 뜹니다. 왼쪽 메뉴에서 <em>다운로드</em>를 고르고 HWP 파일을 탭하면 바로 열립니다.</li>
+            <li><strong>다른 앱에서 바로 보내기</strong> — 파일 관리자나 카카오톡에서 파일을 길게 눌러 <em>연결 프로그램</em>(또는 "다른 앱으로 열기")을 고르고 마이 리더를 선택해도 됩니다. 이후에는 같은 형식의 파일이 자동으로 연결됩니다.</li>
+            <li><strong>읽기</strong> — 두 손가락으로 확대·축소, 세로 연속 스크롤, 페이지 슬라이더로 이동합니다. 표가 빽빽해 읽기 힘들면 <em>책처럼 보기</em>를 켜서 화면 폭에 맞춰 다시 줄바꿈할 수 있습니다. 원본 파일은 그대로 두고 화면만 바꿉니다.</li>
+          </ol>
+
+          <figure class="shot">
+            <div class="frame">
+              <img src="../assets/screenshot_02.webp" width="945" height="1938" alt="마이 리더에서 연 한글 문서 — 긴 문서가 화면 폭에 맞춰 흐르는 텍스트 보기" loading="lazy" decoding="async">
+            </div>
+            <figcaption>긴 한글 문서를 텍스트 보기로 연 화면. 표·이미지는 그대로, 본문은 화면 폭에 맞춰 흐릅니다.</figcaption>
+          </figure>
+
+          <p>PDF도 똑같은 방식으로 열립니다. PDF는 안드로이드 기본 렌더러로 그리기 때문에 표·도형이 원본 그대로 보이고, 연속 스크롤과 1~5배 확대, 페이지 슬라이더를 쓸 수 있습니다. 워드(DOCX), 파워포인트(PPTX), EPUB, TXT, 만화 압축 파일(CBZ·CB7·CBT·CBR)도 한 앱에서 열립니다.</p>
+
+          <div class="inline-cta">
+            <p><b>지금 설치하고 바로 열어 보세요.</b><br>광고도, 계정도, 서버 업로드도 없습니다. Android 7.0 이상.</p>
+            <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.3 3.06c0-.83.9-1.35 1.62-.93l13.5 7.6c.72.4.72 1.44 0 1.85L5.92 21.9c-.72.41-1.62-.11-1.62-.94V3.06Z"/></svg>
+              <span><small>Get it on</small><strong>Google Play</strong></span>
+            </a>
+          </div>
+
+          <h2 id="reading">4. 열고 나서 읽기 좋게 만드는 도구</h2>
+          <p>문서를 "열었다"에서 끝내지 않고, 실제로 읽기 편하게 만드는 기능들입니다.</p>
+          <ul>
+            <li><strong>책처럼 보기</strong> — 표가 빽빽한 HWP·워드·PPT를 기기 안에서 흐르는 형태로 다시 만들어 화면 폭에 맞춥니다. 확대해서 옆으로 밀어 가며 읽지 않아도 됩니다.</li>
+            <li><strong>13가지 페이지 테마</strong> — 낮·밤·종이 계열 테마와 밝기, 글꼴, 굵기, 정렬, 줄 간격. 밤에는 어두운 테마로 눈부심을 줄일 수 있습니다.</li>
+            <li><strong>목차·북마크·최근 문서</strong> — 페이지와 목차로 바로 이동하고, 마지막으로 읽던 위치가 자동으로 복원됩니다.</li>
+            <li><strong>낭독</strong> — 문서를 31개 언어 음성으로 읽어 줍니다. 오프라인 음성 팩을 받으면 인터넷 없이도 동작합니다. → <a href="offline-tts-ebook-reader.html">PDF·EPUB 무료 오프라인 TTS로 듣는 법</a></li>
+            <li><strong>번역</strong> — 문장을 길게 눌러 선택하면 기기 안에서 바로 번역하고, 번역문을 음성으로 읽어 주기도 합니다. → <a href="translate-foreign-pdf-tts.html">외국어 PDF 번역 후 음성으로 듣기</a></li>
+          </ul>
+
+          <h2 id="problems">5. 자주 막히는 지점 6가지</h2>
+          <p>미리 알아 두면 실망할 일이 없습니다. 아래는 앱의 한계이거나 안드로이드 자체의 제약입니다.</p>
+          <ul>
+            <li><strong>표와 특수 글꼴이 원본과 다르게 보입니다.</strong> HWP·워드·PPT·EPUB은 기기 안에서 근사 렌더링합니다. 복잡한 표, 고정 레이아웃, 문서에 포함되지 않은 글꼴은 다르게 나올 수 있습니다. 내용 확인용으로는 충분하지만 인쇄 전 최종 확인은 PC의 한글이나 공식 뷰어에서 하세요.</li>
+            <li><strong>.doc, .ppt(구형)와 DRM EPUB은 열리지 않습니다.</strong> PC에서 .docx/.pptx로 저장하면 열립니다. DRM이 걸린 전자책은 지원하지 않습니다.</li>
+            <li><strong>암호가 걸린 PDF와 PDF 글자 선택·검색</strong>은 Android 15 이상에서만 동작합니다. 그 아래 버전에서는 화면 표시만 됩니다.</li>
+            <li><strong>스캔한 PDF는 글자가 아니라 그림입니다.</strong> 종이를 찍은 PDF는 텍스트가 들어 있지 않아 글자 선택·검색·낭독이 되지 않습니다.</li>
+            <li><strong>파일이 목록에 안 보입니다.</strong> 카카오톡 파일은 "기기에 저장"을 해야 다운로드 폴더에 생깁니다. 저장 위치를 모르면 파일 관리자의 <em>내 파일 → 다운로드</em>에서 확인하세요.</li>
+            <li><strong>32비트 구형 기기는 지원하지 않습니다.</strong> arm64-v8a(64비트 ARM) 전용이라, 아주 오래된 보급형 기기에는 설치되지 않습니다.</li>
+          </ul>
+
+          <div class="warn">
+            <b>한 가지 더: 만화 CBR은 Android 8 이상</b>
+            <p>만화 압축 파일 중 CBR은 Android 8 이상에서 열립니다. CBZ·CB7·CBT는 Android 7에서도 됩니다.</p>
+          </div>
+
+          <h2 id="privacy">6. 문서는 어디로 가는가</h2>
+          <p>문서 뷰어를 고를 때 가장 중요한 질문은 "내 파일이 어디로 가는가"입니다. 특히 회사 내부 문서, 계약서, 신분 관련 서류라면요.</p>
+          <p>마이 리더는 <strong>문서를 받는 개발자 서버가 없습니다.</strong> 문서 해석, 렌더링, 재배치, 색인, 낭독, 번역이 모두 기기 안에서 일어납니다. 선택형 오프라인 팩(음성 약 230MB, 번역 약 2.5GB, 독서 AI 약 2.8GB)도 한 번 받으면 기기 안에서만 쓰입니다.</p>
+          <ul>
+            <li>저장소 전체 접근, 위치, 카메라, 마이크, 연락처, SMS, 통화 기록 권한을 요청하지 않습니다.</li>
+            <li>파일은 안드로이드 파일 선택기나 "연결 프로그램"으로 직접 고른 것만 엽니다.</li>
+            <li>안드로이드 클라우드 백업이 꺼져 있어 읽기 기록이 Google Drive로 올라가지 않습니다.</li>
+            <li>인터넷은 직접 켠 기능(Google 번역 화면 열기, 모델 다운로드 등)에만 씁니다.</li>
+          </ul>
+          <p>대가도 있습니다. 클라우드에 아무것도 저장하지 않으므로 <strong>폰을 바꾸면 읽던 위치가 따라가지 않고, 앱을 지우면 함께 사라집니다.</strong> 서버에 두지 않는 선택의 결과입니다.</p>
+
+          <h2 id="faq">7. 자주 묻는 질문</h2>
+          <div class="faq">
+            <details>
+              <summary>마이 리더는 정말 무료인가요?</summary>
+              <p>네. 광고, 구독, 인앱 결제, 계정 가입이 없습니다. 오프라인 음성 팩과 번역 팩 같은 선택형 기능도 추가 결제 없이 받을 수 있고, 직접 고르기 전에는 아무것도 내려받지 않습니다.</p>
+            </details>
+            <details>
+              <summary>HWP 파일의 표나 글꼴이 원본과 다르게 보입니다.</summary>
+              <p>한글 문서는 기기 안에서 근사 렌더링됩니다. 복잡한 표, 고정 레이아웃, 특수 글꼴은 원본 한글과 똑같이 나오지 않을 수 있습니다. 내용 확인에는 충분하지만, 인쇄용 최종 확인이 필요하면 PC의 한글에서 열어 보세요.</p>
+            </details>
+            <details>
+              <summary>회사 문서를 앱에 올려도 괜찮나요?</summary>
+              <p>마이 리더에는 문서를 받는 개발자 서버가 없습니다. 문서 해석·렌더링·낭독·번역이 모두 기기 안에서 일어나고, 앱은 저장소 전체 접근 권한도 요청하지 않습니다. 안드로이드 파일 선택기로 직접 고른 파일만 엽니다.</p>
+            </details>
+            <details>
+              <summary>예전 .doc, .ppt 파일도 열리나요?</summary>
+              <p>아니요. 구형 .doc/.ppt 형식과 DRM이 걸린 EPUB은 지원하지 않습니다. PC에서 .docx/.pptx로 저장한 뒤 열어 주세요.</p>
+            </details>
+            <details>
+              <summary>아이폰에서는 쓸 수 없나요?</summary>
+              <p>마이 리더는 안드로이드 전용입니다. iOS 판은 없습니다.</p>
+            </details>
+          </div>
+
+          <div class="related">
+            <h2>이어서 읽기</h2>
+            <div class="related-grid">
+              <a href="offline-tts-ebook-reader.html">
+                <b>눈 아플 때 PDF·EPUB를 무료 오프라인 TTS로 듣는 법</b>
+                <span>31개 언어 오프라인 낭독, 음성 팩 설정과 재생 순서.</span>
+              </a>
+              <a href="translate-foreign-pdf-tts.html">
+                <b>외국어 원서·논문 PDF, 번역해서 바로 음성으로 듣기</b>
+                <span>실시간 번역 자막과 선택 번역, 번역문 낭독 활용법.</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</article>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <img src="../assets/icon_myreader.png" width="30" height="30" alt="마이 리더 앱 아이콘" style="border-radius:8px">
+          <span>MyReader</span>
+        </a>
+        <p>PDF·워드·파워포인트·한글(HWP/HWPX)·EPUB·TXT·만화를 읽는 무료·광고 없는 안드로이드 리더.</p>
+      </div>
+      <nav class="footer-nav" aria-label="가이드">
+        <a href="android-free-hwp-viewer.html">HWP·PDF 무료로 열기</a>
+        <a href="offline-tts-ebook-reader.html">오프라인 TTS 낭독</a>
+        <a href="translate-foreign-pdf-tts.html">외국어 PDF 번역 낭독</a>
+        <a href="en-offline-tts-ebook-reader.html">English guide</a>
+        <a href="../index.html">홈</a>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 MyReader · Jarry Jeon</span>
+      <span>MyReader는 Google과 무관합니다. Google Play는 Google LLC의 상표입니다.</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

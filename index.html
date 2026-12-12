@@ -404,6 +404,21 @@ section{position:relative}
   background:var(--terracotta);box-shadow:0 0 0 4px rgba(201,121,65,.16);
 }
 
+/* ---------------------------------------------------------------- guides */
+.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:700px){.guides{grid-template-columns:1fr}}
+.guide{
+  display:flex;flex-direction:column;gap:9px;text-decoration:none;
+  background:#fff;border:1px solid var(--line);border-radius:20px;
+  padding:24px 24px 22px;box-shadow:var(--shadow-sm);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.guide:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+.guide-tag{font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--terracotta-deep)}
+.guide b{font-size:1.03rem;line-height:1.38;letter-spacing:-.015em;color:var(--forest-deep)}
+.guide-desc{font-size:.9rem;line-height:1.66;color:var(--muted)}
+.guide-more{margin-top:auto;padding-top:8px;font-size:.82rem;font-weight:700;color:var(--forest)}
+
 /* ---------------------------------------------------------------- cta */
 .cta-card{
   position:relative;overflow:hidden;border-radius:28px;
@@ -476,6 +491,7 @@ section{position:relative}
       <a href="#features" data-i18n="nav.features">Features</a>
       <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
       <a href="#know" data-i18n="nav.know">Good to know</a>
+      <a href="#guides" data-i18n="nav.guides">Guides</a>
     </nav>
     <div class="header-actions">
       <div class="lang" role="group" aria-label="Language">
@@ -907,6 +923,44 @@ section{position:relative}
     </div>
   </section>
 
+  <!-- ------------------------------------------------------------- guides -->
+  <section class="sec sec--cream" id="guides">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="guides.eyebrow">Guides</p>
+        <h2 data-i18n="guides.title">How to actually do it</h2>
+        <p data-i18n="guides.lead">Step-by-step walkthroughs for the things people search for: opening a HWP file on a phone, listening to a book when your eyes are tired, and reading a foreign paper with translation.</p>
+      </div>
+
+      <div class="guides reveal">
+        <a class="guide" href="guides/android-free-hwp-viewer.html">
+          <span class="guide-tag" data-i18n="guides.g1.tag">Korean documents</span>
+          <b data-i18n="guides.g1.title">Open HWP and PDF free on Android — no ads</b>
+          <span class="guide-desc" data-i18n="guides.g1.body">Why a .hwp file will not open on a phone, three ways to fix it, and every place it can still go wrong.</span>
+          <span class="guide-more" data-i18n="guides.more">Read the guide →</span>
+        </a>
+        <a class="guide" href="guides/offline-tts-ebook-reader.html">
+          <span class="guide-tag" data-i18n="guides.g2.tag">Read-aloud</span>
+          <b data-i18n="guides.g2.title">Listen to PDF &amp; EPUB with free offline TTS (31 languages)</b>
+          <span class="guide-desc" data-i18n="guides.g2.body">Voice packs, presets, speed and pauses — and which files actually have text to read out.</span>
+          <span class="guide-more" data-i18n="guides.more">Read the guide →</span>
+        </a>
+        <a class="guide" href="guides/translate-foreign-pdf-tts.html">
+          <span class="guide-tag" data-i18n="guides.g3.tag">Translation</span>
+          <b data-i18n="guides.g3.title">Translate a foreign book or paper, then hear it read back</b>
+          <span class="guide-desc" data-i18n="guides.g3.body">Translation subtitles under every sentence, instant select-to-translate, and a practical routine for papers.</span>
+          <span class="guide-more" data-i18n="guides.more">Read the guide →</span>
+        </a>
+        <a class="guide" href="guides/en-offline-tts-ebook-reader.html">
+          <span class="guide-tag" data-i18n="guides.g4.tag">English</span>
+          <b data-i18n="guides.g4.title">Free ad-free EPUB &amp; PDF reader with offline 31-language TTS</b>
+          <span class="guide-desc" data-i18n="guides.g4.body">The full setup in English, plus privacy, limits and how it compares with cloud read-aloud apps.</span>
+          <span class="guide-more" data-i18n="guides.more">Read the guide →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ------------------------------------------------------------- support -->
   <section class="sec sec--cream" id="support">
     <div class="wrap">
@@ -949,6 +1003,7 @@ section{position:relative}
           <li><a href="#features" data-i18n="nav.features">Features</a></li>
           <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
           <li><a href="#know" data-i18n="nav.know">Good to know</a></li>
+          <li><a href="#guides" data-i18n="nav.guides">Guides</a></li>
         </ul>
       </div>
 
@@ -958,6 +1013,9 @@ section{position:relative}
           <li><a href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener" data-i18n="footer.play">Google Play listing</a></li>
           <li><a href="mailto:jjwwww76@gmail.com" data-i18n="footer.mail">Email the developer</a></li>
           <li><a href="#support" data-i18n="footer.support">Support</a></li>
+          <li><a href="guides/android-free-hwp-viewer.html">HWP &amp; PDF on Android</a></li>
+          <li><a href="guides/offline-tts-ebook-reader.html">Offline TTS read-aloud</a></li>
+          <li><a href="guides/en-offline-tts-ebook-reader.html">English guide</a></li>
         </ul>
       </div>
     </div>
@@ -1058,6 +1116,7 @@ section{position:relative}
       "nav.privacy": "Privacy",
       "nav.know": "Good to know",
       "nav.get": "Get the app",
+      "nav.guides": "Guides",
 
       "hero.eyebrow": "Android document & comic reader",
       "hero.title": "Every document you get.<br><em>Nothing leaves your phone.</em>",
@@ -1203,6 +1262,23 @@ section{position:relative}
       "cta.contact": "Bug reports, files that won't open, or anything else:",
       "cta.maker": "Made by Jarry Jeon — a one-person studio in South Korea.",
 
+      "guides.eyebrow": "Guides",
+      "guides.title": "How to actually do it",
+      "guides.lead": "Step-by-step walkthroughs for the things people search for: opening a HWP file on a phone, listening to a book when your eyes are tired, and reading a foreign paper with translation.",
+      "guides.more": "Read the guide →",
+      "guides.g1.tag": "Korean documents",
+      "guides.g1.title": "Open HWP and PDF free on Android — no ads",
+      "guides.g1.body": "Why a .hwp file will not open on a phone, three ways to fix it, and every place it can still go wrong.",
+      "guides.g2.tag": "Read-aloud",
+      "guides.g2.title": "Listen to PDF & EPUB with free offline TTS (31 languages)",
+      "guides.g2.body": "Voice packs, presets, speed and pauses — and which files actually have text to read out.",
+      "guides.g3.tag": "Translation",
+      "guides.g3.title": "Translate a foreign book or paper, then hear it read back",
+      "guides.g3.body": "Translation subtitles under every sentence, instant select-to-translate, and a practical routine for papers.",
+      "guides.g4.tag": "English",
+      "guides.g4.title": "Free ad-free EPUB & PDF reader with offline 31-language TTS",
+      "guides.g4.body": "The full setup in English, plus privacy, limits and how it compares with cloud read-aloud apps.",
+
       "footer.tagline": "A free, ad-free Android reader for PDF, Word, PowerPoint, HWP/HWPX, EPUB, TXT and comics.",
       "footer.site": "This page",
       "footer.app": "The app",
@@ -1226,6 +1302,7 @@ section{position:relative}
       "nav.privacy": "개인정보",
       "nav.know": "알아두실 점",
       "nav.get": "앱 받기",
+      "nav.guides": "가이드",
 
       "hero.eyebrow": "안드로이드 문서·만화 리더",
       "hero.title": "받은 문서는 다 열고,<br><em>아무것도 내보내지 않습니다.</em>",
@@ -1370,6 +1447,23 @@ section{position:relative}
       "cta.lead": "만들 계정도, 구독도, 광고도 없습니다. Google Play에서 설치하고 파일을 열어 보세요.",
       "cta.contact": "안 열리는 파일, 깨져 보이는 문서, 그 밖의 문의:",
       "cta.maker": "대한민국에서 혼자 만드는 1인 개발 앱입니다. 만든 사람: Jarry Jeon",
+
+      "guides.eyebrow": "가이드",
+      "guides.title": "실제로 쓰는 방법",
+      "guides.lead": "사람들이 실제로 검색하는 것들을 순서대로 정리했습니다. 폰에서 HWP 열기, 눈 아플 때 책 듣기, 외국어 논문을 번역해 읽기까지.",
+      "guides.more": "가이드 읽기 →",
+      "guides.g1.tag": "한글 문서",
+      "guides.g1.title": "안드로이드에서 광고 없이 무료로 HWP·PDF 여는 법",
+      "guides.g1.body": "폰에서 .hwp가 안 열리는 이유, 세 가지 해결 방법, 그리고 아직 막힐 수 있는 지점까지.",
+      "guides.g2.tag": "낭독",
+      "guides.g2.title": "PDF·EPUB를 무료 오프라인 TTS로 듣기 (31개 언어)",
+      "guides.g2.body": "음성 팩, 프리셋, 속도와 문장 간 쉼 — 그리고 실제로 낭독이 되는 파일 구분.",
+      "guides.g3.tag": "번역",
+      "guides.g3.title": "외국어 원서·논문을 번역해 바로 음성으로 듣기",
+      "guides.g3.body": "문장마다 번역 자막, 선택 즉시 번역, 논문에 쓰는 실전 순서.",
+      "guides.g4.tag": "영문",
+      "guides.g4.title": "Free ad-free EPUB & PDF reader with offline 31-language TTS",
+      "guides.g4.body": "영문판 전체 설정 안내와 개인정보, 한계, 클라우드 낭독 앱과의 비교.",
 
       "footer.tagline": "PDF·워드·파워포인트·한글(HWP/HWPX)·EPUB·TXT·만화를 읽는 무료·광고 없는 안드로이드 리더.",
       "footer.site": "이 페이지",

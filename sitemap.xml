@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://hackerdjakodjo.github.io/myreader/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -21,6 +21,46 @@
     <image:image>
       <image:loc>https://hackerdjakodjo.github.io/myreader/assets/voice_settings_01.png</image:loc>
       <image:title>MyReader offline voice settings — 31 languages</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hackerdjakodjo.github.io/myreader/guides/android-free-hwp-viewer.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/screenshot_02.png</image:loc>
+      <image:title>마이 리더에서 연 한글 문서 — 화면 폭에 맞춰 흐르는 텍스트 보기</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hackerdjakodjo.github.io/myreader/guides/offline-tts-ebook-reader.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/voice_settings_01.png</image:loc>
+      <image:title>마이 리더 음성 설정 — 31개 언어 오프라인 음성과 재생 설정</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hackerdjakodjo.github.io/myreader/guides/translate-foreign-pdf-tts.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/voice_settings_02.png</image:loc>
+      <image:title>마이 리더 번역 설정 — 번역 자막, 번역 음성, 선택 텍스트 오프라인 번역</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://hackerdjakodjo.github.io/myreader/guides/en-offline-tts-ebook-reader.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://hackerdjakodjo.github.io/myreader/assets/screenshot_en_02.png</image:loc>
+      <image:title>MyReader voice settings — offline 31-language TTS, presets and translation subtitles</image:title>
     </image:image>
   </url>
 </urlset>
