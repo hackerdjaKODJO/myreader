@@ -128,7 +128,7 @@ ul,ol{margin:0;padding:0}
 }
 .toc h2{font-size:.76rem !important;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px !important;padding:0 !important}
 .toc h2::before{display:none}
-.toc ol{display:grid;gap:7px;margin:0}
+.toc ol{display:grid;gap:7px;margin:0;list-style:none;padding-left:0}
 .toc li{padding-left:0 !important;counter-increment:none;font-size:.94rem}
 .art-body .toc li::before{display:none}
 .toc a{text-decoration:none;color:var(--forest-deep)}
