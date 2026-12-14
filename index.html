@@ -440,6 +440,50 @@ section{position:relative}
   .cta-actions .play-btn{width:100%;justify-content:center}
 }
 
+/* ---------------------------------------------------------------- install band */
+.install-band{
+  color:var(--cream);padding:clamp(34px,4.4vw,54px) 0;
+  background:linear-gradient(150deg,#22382F 0%,#2E4A3F 62%,#274234 100%);
+  border-top:1px solid rgba(255,248,241,.07);border-bottom:1px solid rgba(255,248,241,.07);
+}
+.install-band-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:22px 44px}
+.install-band-copy{min-width:0;flex:1 1 380px}
+.install-band .eyebrow{margin-bottom:10px;color:var(--terracotta-soft)}
+.install-band h2{color:var(--cream);font-size:clamp(1.22rem,2.2vw,1.68rem);line-height:1.24;letter-spacing:-.025em}
+.install-points{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;font-size:.9rem;color:rgba(255,248,241,.74)}
+.install-points li{display:flex;align-items:center;gap:8px}
+.install-points li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--terracotta-soft);flex:none}
+.install-band-action{display:flex;flex-direction:column;align-items:flex-start;gap:9px;flex:none}
+.install-note{font-size:.76rem;color:rgba(255,248,241,.56)}
+@media (max-width:720px){
+  .install-band-inner{flex-direction:column;align-items:stretch}
+  .install-points{font-size:.85rem;gap:7px 16px}
+  .install-band-action{align-items:stretch}
+  .install-band-action .play-btn{width:100%;justify-content:center}
+  .install-note{text-align:center}
+}
+
+/* ---------------------------------------------------------------- sticky mobile CTA */
+.sticky-cta{display:none}
+@media (max-width:760px){
+  .sticky-cta{
+    position:fixed;left:0;right:0;bottom:0;z-index:70;
+    display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--cream);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(22,36,31,.95);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,248,241,.14);
+    box-shadow:0 -16px 34px -24px rgba(0,0,0,.95);
+    transform:translateY(115%);transition:transform .28s ease;pointer-events:none;
+  }
+  .sticky-cta.is-on{transform:none;pointer-events:auto}
+  .sticky-cta-text{display:flex;flex-direction:column;line-height:1.22;min-width:0}
+  .sticky-cta-text strong{font-size:.92rem;font-weight:800;letter-spacing:-.01em}
+  .sticky-cta-text small{font-size:.72rem;color:rgba(255,248,241,.64)}
+  .sticky-cta-btn{margin-left:auto;flex:none;background:var(--terracotta-deep);color:#fff;font-size:.86rem;font-weight:800;padding:11px 16px;border-radius:999px;white-space:nowrap}
+}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
 /* ---------------------------------------------------------------- footer */
 .site-footer{background:var(--forest-dark);color:rgba(255,248,241,.68);padding:clamp(44px,6vw,68px) 0 28px}
 .footer-grid{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(0,.7fr));gap:40px}
@@ -751,6 +795,31 @@ section{position:relative}
     </div>
   </section>
 
+  <!-- ------------------------------------------------------------- install band -->
+  <section class="install-band" id="install">
+    <div class="wrap install-band-inner">
+      <div class="install-band-copy reveal">
+        <p class="eyebrow" data-i18n="band.eyebrow">Install in a minute</p>
+        <h2 data-i18n="band.title">Free on Google Play — no account, no ads, nothing leaves your phone</h2>
+        <ul class="install-points">
+          <li data-i18n="band.p1">PDF · HWP/HWPX · EPUB · comics</li>
+          <li data-i18n="band.p2">31-language offline voice</li>
+          <li data-i18n="band.p3">Translation under every sentence</li>
+        </ul>
+      </div>
+      <div class="install-band-action">
+        <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.3 3.06c0-.83.9-1.35 1.62-.93l13.5 7.6c.72.4.72 1.44 0 1.85L5.92 21.9c-.72.41-1.62-.11-1.62-.94V3.06Z"/></svg>
+          <span>
+            <small data-i18n="cta.get">Get it on</small>
+            <strong>Google Play</strong>
+          </span>
+        </a>
+        <p class="install-note" data-i18n="band.note">Free · Android 7.0+ · 64-bit ARM · arm64-v8a</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ------------------------------------------------------------- features -->
   <section class="sec sec--cream" id="features">
     <div class="wrap">
@@ -1047,6 +1116,14 @@ section{position:relative}
   </div>
 </footer>
 
+<a class="sticky-cta" id="stickyCta" href="https://play.google.com/store/apps/details?id=com.myreader.reader" rel="noopener">
+  <span class="sticky-cta-text">
+    <strong data-i18n="sticky.title">Get MyReader free</strong>
+    <small data-i18n="sticky.sub">No ads · no account · offline</small>
+  </span>
+  <span class="sticky-cta-btn" data-i18n="sticky.btn">Google Play</span>
+</a>
+
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -1262,6 +1339,16 @@ section{position:relative}
       "cta.contact": "Bug reports, files that won't open, or anything else:",
       "cta.maker": "Made by Jarry Jeon — a one-person studio in South Korea.",
 
+      "band.eyebrow": "Install in a minute",
+      "band.title": "Free on Google Play — no account, no ads, nothing leaves your phone",
+      "band.p1": "PDF · HWP/HWPX · EPUB · comics",
+      "band.p2": "31-language offline voice",
+      "band.p3": "Translation under every sentence",
+      "band.note": "Free · Android 7.0+ · 64-bit ARM · arm64-v8a",
+      "sticky.title": "Get MyReader free",
+      "sticky.sub": "No ads · no account · offline",
+      "sticky.btn": "Google Play",
+
       "guides.eyebrow": "Guides",
       "guides.title": "How to actually do it",
       "guides.lead": "Step-by-step walkthroughs for the things people search for: opening a HWP file on a phone, listening to a book when your eyes are tired, and reading a foreign paper with translation.",
@@ -1448,6 +1535,16 @@ section{position:relative}
       "cta.contact": "안 열리는 파일, 깨져 보이는 문서, 그 밖의 문의:",
       "cta.maker": "대한민국에서 혼자 만드는 1인 개발 앱입니다. 만든 사람: Jarry Jeon",
 
+      "band.eyebrow": "1분이면 설치",
+      "band.title": "Google Play에서 무료로 받으세요 — 가입도 광고도 없이, 문서는 폰 안에만",
+      "band.p1": "PDF · 한글(HWP/HWPX) · EPUB · 만화",
+      "band.p2": "31개 언어 오프라인 음성",
+      "band.p3": "문장마다 번역 자막",
+      "band.note": "무료 · Android 7.0 이상 · 64비트 ARM(arm64-v8a)",
+      "sticky.title": "마이 리더 무료로 받기",
+      "sticky.sub": "광고 없음 · 가입 없음 · 오프라인",
+      "sticky.btn": "Google Play",
+
       "guides.eyebrow": "가이드",
       "guides.title": "실제로 쓰는 방법",
       "guides.lead": "사람들이 실제로 검색하는 것들을 순서대로 정리했습니다. 폰에서 HWP 열기, 눈 아플 때 책 듣기, 외국어 논문을 번역해 읽기까지.",
@@ -1519,7 +1616,15 @@ section{position:relative}
 
   var saved = null;
   try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
-  applyLang(saved === "ko" ? "ko" : "en");
+
+  /* No stored choice: follow the visitor's own browser language, so a Korean
+     search visitor lands on Korean copy and an English visitor on English. */
+  var initial = saved;
+  if (initial !== "ko" && initial !== "en") {
+    var nav = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    initial = /^ko\b/i.test(nav) ? "ko" : "en";
+  }
+  applyLang(initial);
 
   langButtons.forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -1556,6 +1661,31 @@ section{position:relative}
     }, { passive: true });
     window.addEventListener("resize", updateNav);
     updateNav();
+  }
+
+  /* --------------------------------------------------- sticky mobile CTA */
+  var stickyCta = document.getElementById("stickyCta");
+  var supportCta = document.getElementById("support");
+
+  if (stickyCta) {
+    var stickyTick = false;
+    function updateSticky() {
+      stickyTick = false;
+      var y = window.pageYOffset || document.documentElement.scrollTop;
+      var atBottom = y + window.innerHeight > document.documentElement.scrollHeight - 320;
+      var pastHero = y > 560;
+      var supportInView = false;
+      if (supportCta) {
+        var r = supportCta.getBoundingClientRect();
+        supportInView = r.top < window.innerHeight - 120 && r.bottom > 0;
+      }
+      stickyCta.classList.toggle("is-on", pastHero && !supportInView && !atBottom);
+    }
+    window.addEventListener("scroll", function () {
+      if (!stickyTick) { stickyTick = true; window.requestAnimationFrame(updateSticky); }
+    }, { passive: true });
+    window.addEventListener("resize", updateSticky);
+    updateSticky();
   }
 
   /* ------------------------------------------------------- reveal on scroll */
